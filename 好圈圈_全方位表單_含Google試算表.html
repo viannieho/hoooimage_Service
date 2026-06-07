@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好圈圈｜全方位個人形象策略服務</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#C5355F; --rose-mid:#D4607E; --rose-light:#F2C4D0; --rose-pale:#FDF0F3;
+  --lavender:#EDE8F5; --lavender-mid:#C8BBE8;
+  --charcoal:#2A2A2A; --warm-gray:#8A8480; --light-gray:#F5F2EF;
+  --cream:#FAF7F4; --border:#E8E3DE; --success:#5A9E6F;
+  --gold:#B8965A; --type1:#E8A0B4; --type2:#9CB4D8; --type3:#90C490; --type4:#D4904A;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--charcoal);font-size:14px;}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#2A2A2A 0%,#3D2A3A 100%);padding:20px 28px;display:flex;align-items:center;justify-content:space-between;}
+.brand{font-family:'Noto Serif TC',serif;color:white;font-size:17px;letter-spacing:0.08em;}
+.brand-sub{color:var(--rose-light);font-size:10px;letter-spacing:0.18em;margin-top:3px;}
+.header-tag{background:var(--rose);color:white;font-size:11px;padding:5px 14px;border-radius:20px;letter-spacing:0.08em;}
+
+/* STEP NAV */
+.step-nav{background:white;border-bottom:1px solid var(--border);display:flex;overflow-x:auto;padding:0 16px;gap:1px;scrollbar-width:none;}
+.step-nav::-webkit-scrollbar{display:none;}
+.step-tab{display:flex;align-items:center;gap:5px;padding:13px 14px;font-size:11px;color:var(--warm-gray);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all 0.2s;}
+.step-tab.active{color:var(--rose);border-bottom-color:var(--rose);}
+.step-tab.done{color:var(--success);}
+.sn{width:18px;height:18px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;background:var(--border);color:var(--warm-gray);transition:all 0.2s;flex-shrink:0;}
+.step-tab.active .sn{background:var(--rose);color:white;}
+.step-tab.done .sn{background:var(--success);color:white;}
+.progress-wrap{height:3px;background:var(--border);}
+.progress-bar{height:100%;background:var(--rose);transition:width 0.4s ease;}
+
+/* PHASE DIVIDER */
+.phase-div{background:var(--charcoal);color:var(--rose-light);font-size:10px;letter-spacing:0.2em;padding:6px 28px;text-align:center;}
+
+/* MAIN */
+.main{max-width:860px;margin:0 auto;padding:28px 16px 60px;}
+.page{display:none;} .page.active{display:block;}
+.sec-label{font-size:10px;letter-spacing:0.25em;color:var(--rose);text-transform:uppercase;margin-bottom:5px;}
+.sec-title{font-family:'Noto Serif TC',serif;font-size:22px;margin-bottom:5px;}
+.sec-desc{font-size:13px;color:var(--warm-gray);line-height:1.8;margin-bottom:22px;}
+
+/* CARD */
+.card{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:14px;}
+.card-title{font-size:12px;font-weight:600;color:var(--rose);letter-spacing:0.12em;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.card-title::before{content:'';display:inline-block;width:3px;height:13px;background:var(--rose);border-radius:2px;}
+
+/* FORM */
+.row{display:grid;gap:12px;margin-bottom:12px;}
+.col2{grid-template-columns:1fr 1fr;} .col3{grid-template-columns:1fr 1fr 1fr;}
+.col4{grid-template-columns:repeat(4,1fr);} .col1{grid-template-columns:1fr;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg label{font-size:11px;color:var(--warm-gray);}
+input[type="text"],input[type="number"],input[type="date"],input[type="tel"],input[type="email"],select,textarea{
+  border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;
+  font-family:'Noto Sans TC',sans-serif;color:var(--charcoal);background:var(--light-gray);
+  outline:none;transition:border-color 0.2s,background 0.2s;width:100%;}
+input:focus,select:focus,textarea:focus{border-color:var(--rose);background:white;}
+textarea{resize:vertical;min-height:64px;}
+
+/* OPTION BUTTONS */
+.opt-btn{padding:6px 13px;border:1.5px solid var(--border);border-radius:20px;font-size:12px;cursor:pointer;background:white;color:var(--warm-gray);transition:all 0.15s;user-select:none;}
+.opt-btn:hover{border-color:var(--rose-light);}
+.opt-btn.on{background:var(--rose);color:white;border-color:var(--rose);}
+.q-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+.q-row{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+.q-row:last-child{border-bottom:none;margin-bottom:0;}
+.q-num{display:inline-flex;align-items:center;justify-content:center;background:var(--rose);color:white;font-size:9px;font-weight:700;width:18px;height:18px;border-radius:50%;margin-right:6px;flex-shrink:0;}
+.q-text{font-size:13px;font-weight:500;margin-bottom:8px;display:flex;align-items:flex-start;gap:2px;}
+
+/* SCALE */
+.scale-wrap{margin:4px 0 8px;}
+.scale-hd{display:flex;justify-content:space-between;font-size:11px;color:var(--warm-gray);margin-bottom:4px;}
+.scale-val{font-weight:700;color:var(--rose);}
+input[type="range"]{width:100%;accent-color:var(--rose);cursor:pointer;}
+
+/* STYLE SLIDERS */
+.style-table{width:100%;border-collapse:collapse;}
+.style-table td{padding:8px 6px;vertical-align:middle;}
+.style-table td:first-child{width:88px;font-size:12px;font-weight:500;white-space:nowrap;}
+.style-table td:last-child{width:110px;font-size:11px;color:var(--warm-gray);text-align:right;white-space:nowrap;}
+.style-table tr:nth-child(even){background:var(--light-gray);}
+.style-slider{width:100%;accent-color:var(--rose);cursor:pointer;}
+.style-val{display:inline-block;min-width:16px;text-align:center;font-size:11px;font-weight:700;color:var(--rose);background:var(--rose-pale);border-radius:3px;padding:1px 3px;margin:0 3px;}
+.type-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;}
+.type-box{border-radius:8px;padding:10px 8px;text-align:center;}
+.type-box.t1{background:#FDE8EF;border:2px solid var(--type1);}
+.type-box.t2{background:#E8EFF8;border:2px solid var(--type2);}
+.type-box.t3{background:#E8F5E8;border:2px solid var(--type3);}
+.type-box.t4{background:#FBF0E0;border:2px solid var(--type4);}
+.type-name{font-size:10px;font-weight:600;margin-bottom:2px;}
+.type-box.t1 .type-name{color:#B03060;} .type-box.t2 .type-name{color:#3060A0;}
+.type-box.t3 .type-name{color:#306030;} .type-box.t4 .type-name{color:#905020;}
+.type-count{font-size:24px;font-weight:700;}
+.type-box.t1 .type-count{color:var(--type1);} .type-box.t2 .type-count{color:var(--type2);}
+.type-box.t3 .type-count{color:var(--type3);} .type-box.t4 .type-count{color:var(--type4);}
+
+/* BODY CALC */
+.measure-item{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.measure-label{font-size:12px;min-width:88px;flex-shrink:0;}
+.measure-unit{font-size:11px;color:var(--warm-gray);white-space:nowrap;}
+.calc-box{background:var(--lavender);border:1px solid var(--lavender-mid);border-radius:10px;padding:14px;margin-top:10px;}
+.calc-title{font-size:11px;font-weight:600;color:#6040A0;margin-bottom:10px;letter-spacing:0.08em;}
+.calc-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+.calc-label{font-size:11px;color:var(--charcoal);min-width:80px;}
+.calc-val{font-size:15px;font-weight:700;color:var(--rose);min-width:50px;}
+.calc-result{font-size:11px;padding:2px 9px;border-radius:10px;font-weight:600;}
+.calc-long{background:#FFE0E8;color:#C0304A;} .calc-short{background:#E0F0FF;color:#3060A0;} .calc-avg{background:#E0F8E0;color:#306030;}
+.auto-box{background:#F0EDF9!important;border:1px solid #D4CCF0!important;}
+.auto-field{background:transparent!important;color:var(--charcoal);font-weight:600;border:none!important;padding:8px 0!important;cursor:default;}
+.auto-field:focus{outline:none;box-shadow:none;}
+
+/* SEASON / SUBTYPE BTNS */
+.season-btn{padding:7px 4px;border:1.5px solid var(--border);border-radius:8px;font-size:12px;text-align:center;cursor:pointer;background:white;color:var(--warm-gray);transition:all 0.15s;font-weight:500;}
+.season-btn:hover{border-color:var(--rose-light);}
+.season-btn.on{background:var(--rose);color:white;border-color:var(--rose);}
+.subtype-btn{padding:6px 14px;border:1.5px solid var(--border);border-radius:20px;font-size:12px;cursor:pointer;background:white;color:var(--warm-gray);transition:all 0.15s;font-weight:500;}
+.subtype-btn:hover{border-color:var(--rose-light);color:var(--rose);}
+.subtype-btn.on{background:var(--charcoal);color:white;border-color:var(--charcoal);}
+.color10-chip{padding:7px 14px;border:1.5px solid var(--border);border-radius:20px;font-size:13px;cursor:pointer;background:white;color:var(--warm-gray);transition:all 0.15s;font-weight:500;user-select:none;}
+.color10-chip:hover{border-color:var(--rose-light);}
+.color10-chip.on{background:var(--rose);color:white;border-color:var(--rose);}
+.color10-chip.disabled{opacity:0.3;cursor:default;pointer-events:none;}
+.season-row-02{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--cream);border-radius:10px;border:1px solid var(--border);flex-wrap:wrap;}
+.season-row-label{font-size:13px;font-weight:600;min-width:48px;flex-shrink:0;}
+.season-row-btns{display:flex;gap:7px;flex-wrap:wrap;}
+
+/* MMT */
+.mmt-card{border-radius:12px;padding:14px;text-align:center;}
+.mmt-card.wind{background:#EDF4FA;border:1.5px solid #94B8D4;}
+.mmt-card.fire{background:#FDF0EB;border:1.5px solid #E88060;}
+.mmt-card.water{background:#EAF5F8;border:1.5px solid #6AB4C8;}
+.mmt-card.earth{background:#EEF5EE;border:1.5px solid #8DB88A;}
+.mmt-icon{font-size:24px;margin-bottom:5px;}
+.mmt-name{font-size:13px;font-weight:600;margin-bottom:2px;}
+.mmt-card.wind .mmt-name{color:#4A7EA0;} .mmt-card.fire .mmt-name{color:#C05030;}
+.mmt-card.water .mmt-name{color:#3A8CA0;} .mmt-card.earth .mmt-name{color:#4A7A48;}
+.mmt-desc{font-size:11px;color:var(--warm-gray);margin-bottom:8px;}
+.mmt-input-wrap{display:flex;align-items:center;justify-content:center;gap:4px;}
+.mmt-input-wrap input{width:60px;text-align:center;font-size:18px;font-weight:700;border-radius:8px;padding:5px 8px;background:white;}
+.mmt-pct{font-size:14px;font-weight:600;color:var(--warm-gray);}
+
+/* SORT */
+.sort-item{display:flex;align-items:center;gap:10px;padding:11px 14px;background:white;border:1px solid var(--border);border-radius:10px;transition:all 0.2s;}
+.sort-rank{width:22px;height:22px;border-radius:50%;background:var(--rose);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sort-icon{font-size:16px;}
+.sort-text{flex:1;font-size:12px;}
+.sort-arrow-btn{background:var(--light-gray);border:1px solid var(--border);border-radius:4px;width:26px;height:22px;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--warm-gray);transition:all 0.15s;}
+.sort-arrow-btn:hover{background:var(--rose);color:white;border-color:var(--rose);}
+
+/* FACE RATIO */
+.ratio-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ratio-card{background:var(--light-gray);border-radius:10px;padding:14px;}
+.ratio-label{font-size:11px;color:var(--warm-gray);margin-bottom:8px;letter-spacing:0.06em;}
+.ratio-inputs{display:flex;align-items:center;gap:8px;}
+.ratio-sep{font-size:14px;color:var(--warm-gray);}
+.grade-badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;}
+.grade-S{background:#FFD700;color:#333;}
+.grade-A{background:#C0C0C0;color:#333;}
+.grade-B{background:#CD7F32;color:white;}
+.grade-C{background:#E8E8E8;color:#666;}
+.grade-D{background:#FFCCCC;color:#800000;}
+.grade-E{background:#FFE0E0;color:#600000;}
+
+/* LUMINA */
+.lumina-trait{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--light-gray);border-radius:10px;margin-bottom:8px;}
+.lumina-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.lumina-visible .lumina-num{background:var(--rose);color:white;}
+.lumina-hidden .lumina-num{background:var(--warm-gray);color:white;}
+.lumina-trait input{flex:1;background:white;}
+
+/* SCENARIO CARD */
+.scenario-card{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:12px;}
+.scenario-head{padding:10px 16px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;}
+.s1 .scenario-head{background:#E8EFF8;color:#3060A0;}
+.s2 .scenario-head{background:#E8F5E8;color:#306030;}
+.s3 .scenario-head{background:#FBF0E0;color:#905020;}
+.scenario-body{padding:14px 16px;}
+
+/* PHOTO UPLOAD */
+.photo-upload{border:2px dashed var(--border);border-radius:10px;padding:20px;text-align:center;cursor:pointer;transition:border-color 0.2s;}
+.photo-upload:hover{border-color:var(--rose-light);}
+.photo-upload input{display:none;}
+.photo-preview{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;justify-content:center;}
+.photo-thumb{width:72px;height:72px;border-radius:8px;object-fit:cover;border:2px solid var(--border);}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ba-card{border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+.ba-head{padding:8px 12px;font-size:11px;font-weight:600;letter-spacing:0.1em;}
+.ba-before .ba-head{background:var(--light-gray);color:var(--warm-gray);}
+.ba-after .ba-head{background:var(--rose);color:white;}
+.ba-drop{min-height:120px;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:14px;}
+.ba-drop input{display:none;}
+.ba-drop-icon{font-size:24px;}
+.ba-drop-label{font-size:11px;color:var(--warm-gray);text-align:center;}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;}
+.chip{padding:5px 12px;border:1px solid var(--border);border-radius:20px;font-size:12px;cursor:pointer;color:var(--warm-gray);background:white;transition:all 0.15s;user-select:none;}
+.chip:hover{border-color:var(--rose-light);color:var(--rose);}
+.chip.on{background:var(--rose);color:white;border-color:var(--rose);}
+
+/* NAV */
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid var(--border);}
+.btn{padding:10px 22px;border-radius:8px;font-size:13px;font-family:'Noto Sans TC',sans-serif;cursor:pointer;transition:all 0.2s;border:none;font-weight:500;}
+.btn-pri{background:var(--rose);color:white;}
+.btn-pri:hover{background:#a82b50;transform:translateY(-1px);}
+.btn-sec{background:white;color:var(--charcoal);border:1px solid var(--border);}
+.btn-sec:hover{border-color:var(--rose);color:var(--rose);}
+.btn-gen{background:var(--charcoal);color:white;padding:12px 28px;font-size:14px;letter-spacing:0.05em;}
+.btn-gen:hover{background:#000;}
+.btn-save{background:linear-gradient(135deg,#4A7A48,#5A9E6F);color:white;border:none;}
+.btn-save:hover{background:linear-gradient(135deg,#3A6A38,#4A8E5F);transform:translateY(-1px);}
+.btn-save:disabled{background:#aaa;cursor:not-allowed;transform:none;}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--charcoal);color:white;padding:12px 24px;border-radius:10px;font-size:13px;z-index:9999;opacity:0;transition:all 0.3s ease;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.success{background:var(--success);}
+.toast.error{background:#C0304A;}
+
+/* SHEET URL MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;}
+.modal-box{background:white;border-radius:16px;padding:28px;max-width:500px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.2);}
+.modal-title{font-family:'Noto Serif TC',serif;font-size:17px;margin-bottom:8px;color:var(--charcoal);}
+.modal-desc{font-size:12px;color:var(--warm-gray);line-height:1.8;margin-bottom:16px;}
+.modal-input{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;font-family:'Noto Sans TC',sans-serif;outline:none;margin-bottom:14px;}
+.modal-input:focus{border-color:var(--rose);}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end;}
+
+/* SIG */
+.sig-wrap{border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.sig-bar{background:var(--light-gray);padding:7px 12px;font-size:11px;color:var(--warm-gray);display:flex;justify-content:space-between;align-items:center;}
+.sig-clear{font-size:11px;color:var(--rose);cursor:pointer;}
+canvas#sig{width:100%;height:100px;display:block;background:white;cursor:crosshair;touch-action:none;}
+
+/* LOADING */
+.loading{display:none;text-align:center;padding:50px 20px;}
+.loading.vis{display:block;}
+.spinner{width:34px;height:34px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--rose);animation:spin 0.8s linear infinite;margin:0 auto 12px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* REPORT */
+.rpt-wrap{display:none;}
+.rpt-wrap.vis{display:block;}
+.rpt-page{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px;}
+.rpt-cover{background:linear-gradient(145deg,#1A1A2A,#3D1A2A);min-height:200px;padding:48px 44px;display:flex;flex-direction:column;justify-content:flex-end;}
+.rpt-cover-badge{display:inline-block;background:rgba(197,53,95,0.25);border:1px solid rgba(197,53,95,0.4);padding:4px 12px;border-radius:20px;font-size:10px;letter-spacing:0.2em;color:var(--rose-light);margin-bottom:16px;}
+.rpt-cover-name{font-family:'Noto Serif TC',serif;font-size:36px;color:white;margin-bottom:6px;letter-spacing:0.04em;}
+.rpt-cover-subtitle{font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:0.15em;}
+.rpt-body{padding:32px 40px;}
+.rpt-sec{margin-bottom:28px;}
+.rpt-sec-title{font-family:'Noto Serif TC',serif;font-size:15px;padding-bottom:9px;border-bottom:1px solid var(--border);margin-bottom:13px;display:flex;align-items:center;gap:10px;}
+.rpt-sec-title em{background:var(--rose);color:white;font-size:9px;font-style:normal;padding:2px 8px;border-radius:3px;letter-spacing:0.1em;font-family:'Noto Sans TC',sans-serif;}
+.rpt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.rpt-item{background:var(--cream);border-radius:8px;padding:12px 14px;}
+.rpt-item.full{grid-column:1/-1;}
+.rpt-item-label{font-size:10px;color:var(--warm-gray);letter-spacing:0.08em;margin-bottom:4px;}
+.rpt-item-value{font-size:13px;line-height:1.7;white-space:pre-line;}
+.closing-box{background:linear-gradient(135deg,var(--rose-pale),white);border:1px solid var(--rose-light);border-radius:10px;padding:18px 22px;font-size:14px;line-height:2;color:var(--charcoal);}
+.rpt-footer{background:var(--charcoal);color:rgba(255,255,255,0.5);padding:18px 40px;display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:0.08em;}
+.rpt-footer strong{color:white;font-family:'Noto Serif TC',serif;}
+
+@media(max-width:600px){
+  .header{padding:14px;} .main{padding:20px 12px 48px;}
+  .col2,.col3,.col4{grid-template-columns:1fr;}
+  .type-summary{grid-template-columns:1fr 1fr;}
+  .rpt-grid{grid-template-columns:1fr;}
+  .rpt-body,.rpt-cover{padding:22px 18px;}
+  .rpt-footer{flex-direction:column;gap:6px;text-align:center;padding:14px 18px;}
+  .ba-grid{grid-template-columns:1fr;}
+  .ratio-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="brand">好圈圈好感形象學苑</div>
+    <div class="brand-sub">全方位個人形象策略服務 · 完整服務表單</div>
+  </div>
+  <div class="header-tag">HOOO IMAGE</div>
+</div>
+
+<div class="step-nav" id="stepNav">
+  <div class="step-tab active" onclick="go(0)" id="t0"><span class="sn">1</span>基本資料</div>
+  <div class="step-tab" onclick="go(1)" id="t1"><span class="sn">2</span>衣著習慣</div>
+  <div class="step-tab" onclick="go(2)" id="t2"><span class="sn">3</span>形象目標</div>
+  <div class="step-tab" onclick="go(3)" id="t3"><span class="sn">4</span>場合∕MMT</div>
+  <div class="step-tab" onclick="go(4)" id="t4"><span class="sn">5</span>風格量表①</div>
+  <div class="step-tab" onclick="go(5)" id="t5"><span class="sn">6</span>風格量表②</div>
+  <div class="step-tab" onclick="go(6)" id="t6"><span class="sn">7</span>風格量表③</div>
+  <div class="step-tab" onclick="go(7)" id="t7"><span class="sn">8</span>色彩診斷</div>
+  <div class="step-tab" onclick="go(8)" id="t8"><span class="sn">9</span>身型測量</div>
+  <div class="step-tab" onclick="go(9)" id="t9"><span class="sn">10</span>面部比例</div>
+  <div class="step-tab" onclick="go(10)" id="t10"><span class="sn">11</span>品牌定位</div>
+  <div class="step-tab" onclick="go(11)" id="t11"><span class="sn">12</span>授權∕簽名</div>
+  <div class="step-tab" onclick="go(12)" id="t12"><span class="sn">✦</span>報告書</div>
+</div>
+<div class="progress-wrap"><div class="progress-bar" id="prog" style="width:7.7%"></div></div>
+
+<div class="main">
+
+<!-- ══ P0 基本資料 ══ -->
+<div class="page active" id="p0">
+  <div class="sec-label">Step 01 · 客戶資料</div>
+  <div class="sec-title">基本資料</div>
+  <div class="sec-desc">服務開始前填寫，以「打造個人品牌」為核心，整合全方位形象服務。</div>
+  <div class="card">
+    <div class="card-title">個人資訊</div>
+    <div class="row col3">
+      <div class="fg"><label>姓名</label><input id="name" type="text" placeholder="姓名"></div>
+      <div class="fg"><label>英文名 / Slogan暱稱</label><input id="ename" type="text" placeholder="例：Julie"></div>
+      <div class="fg"><label>LINE ID</label><input id="line" type="text" placeholder="LINE ID"></div>
+    </div>
+    <div class="row col3">
+      <div class="fg"><label>生日</label><input id="dob" type="date"></div>
+      <div class="fg"><label>手機</label><input id="phone" type="tel" placeholder="09xx-xxx-xxx"></div>
+      <div class="fg"><label>地區</label><input id="region" type="text" placeholder="例：台北市"></div>
+    </div>
+    <div class="row col3">
+      <div class="fg"><label>職業 / 產業</label><input id="job" type="text" placeholder="例：營養師、企業主管"></div>
+      <div class="fg"><label>公司 / 品牌名稱</label><input id="company" type="text" placeholder="如有"></div>
+      <div class="fg"><label>服務日期</label><input id="svc-date" type="date"></div>
+    </div>
+    <div class="row col2">
+      <div class="fg"><label>IG 帳號</label><input id="ig" type="text" placeholder="@username"></div>
+      <div class="fg"><label>想要吸引的目標受眾</label><input id="audience" type="text" placeholder="例：企業客戶、30-50歲女性專業人士"></div>
+    </div>
+    <div class="row col1">
+      <div class="fg"><label>個人品牌 Slogan（初稿）</label><input id="slogan" type="text" placeholder="例：我是突破框架的營養界教母"></div>
+    </div>
+  </div>
+  <div class="nav-row"><div></div><button class="btn btn-pri" onclick="go(1)">下一步 →</button></div>
+</div>
+
+<!-- ══ P1 衣著習慣 ══ -->
+<div class="page" id="p1">
+  <div class="sec-label">Step 02 · 形象諮詢問卷</div>
+  <div class="sec-title">衣著習慣與消費問卷</div>
+  <div class="sec-desc">幫助教練了解你的穿衣現況，共 16 題。</div>
+  <div class="card">
+    <div class="card-title">現況評估</div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">1</span>你對現況外型的滿意程度有幾分？（1最滿意，10最不滿意）</div>
+      <div class="scale-wrap"><div class="scale-hd"><span>1 最滿意</span><span class="scale-val" id="q1v">5</span><span>10 最不滿意</span></div><input type="range" min="1" max="10" value="5" oninput="sv('q1v',this.value)"></div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">2</span>在服飾選色/配色上，對你的困難程度有幾分？（1最容易，10最困難）</div>
+      <div class="scale-wrap"><div class="scale-hd"><span>1 最容易</span><span class="scale-val" id="q2v">5</span><span>10 最困難</span></div><input type="range" min="1" max="10" value="5" oninput="sv('q2v',this.value)"></div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">3</span>目前你的衣櫥中，所有的衣物（全年度）大概有多少件呢？</div>
+      <div class="q-options" id="q3">
+        <div class="opt-btn" onclick="pickOne(this,'q3')">A. 不到80件</div>
+        <div class="opt-btn" onclick="pickOne(this,'q3')">B. 100-150件</div>
+        <div class="opt-btn" onclick="pickOne(this,'q3')">C. 150-200件</div>
+        <div class="opt-btn" onclick="pickOne(this,'q3')">D. 200件以上</div>
+      </div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">4</span>衣櫃中有固定的某些顏色嗎？請選出最多三種顏色。</div>
+      <div class="q-options" id="q4">
+        <div class="opt-btn" onclick="pickMax(this,'q4',3)">紅</div><div class="opt-btn" onclick="pickMax(this,'q4',3)">橘</div>
+        <div class="opt-btn" onclick="pickMax(this,'q4',3)">黃</div><div class="opt-btn" onclick="pickMax(this,'q4',3)">綠</div>
+        <div class="opt-btn" onclick="pickMax(this,'q4',3)">藍</div><div class="opt-btn" onclick="pickMax(this,'q4',3)">紫&粉</div>
+        <div class="opt-btn" onclick="pickMax(this,'q4',3)">黑</div><div class="opt-btn" onclick="pickMax(this,'q4',3)">白</div>
+        <div class="opt-btn" onclick="pickMax(this,'q4',3)">灰</div><div class="opt-btn" onclick="pickMax(this,'q4',3)">卡其&奶茶色</div>
+      </div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">5</span>平均多久買一次衣服？</div>
+      <div class="q-options" id="q5"><div class="opt-btn" onclick="pickOne(this,'q5')">A. 每週</div><div class="opt-btn" onclick="pickOne(this,'q5')">B. 每月</div><div class="opt-btn" onclick="pickOne(this,'q5')">C. 每季</div></div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">6</span>平均每次買衣服花費？</div>
+      <div class="q-options" id="q6">
+        <div class="opt-btn" onclick="pickOne(this,'q6')">A. 萬元以上</div><div class="opt-btn" onclick="pickOne(this,'q6')">B. 5000元以上</div>
+        <div class="opt-btn" onclick="pickOne(this,'q6')">C. 2~4千元</div><div class="opt-btn" onclick="pickOne(this,'q6')">D. 2千元以下</div>
+      </div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">7</span>平均衣物單價大約多少呢？</div>
+      <div class="fg" style="max-width:220px;"><input id="q7" type="text" placeholder="例：800元"></div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">8</span>最常穿的衣物大約佔所有衣物的：</div>
+      <div class="q-options" id="q8"><div class="opt-btn" onclick="pickOne(this,'q8')">A. 20%以下</div><div class="opt-btn" onclick="pickOne(this,'q8')">B. 20%-50%</div><div class="opt-btn" onclick="pickOne(this,'q8')">C. 50%以上</div></div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">9</span>最常在哪邊採購服飾？</div>
+      <div class="q-options" id="q9"><div class="opt-btn" onclick="pickOne(this,'q9')">A. 百貨</div><div class="opt-btn" onclick="pickOne(this,'q9')">B. 一般店家</div><div class="opt-btn" onclick="pickOne(this,'q9')">C. 二手店家</div><div class="opt-btn" onclick="pickOne(this,'q9')">D. 網路</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">美容習慣</div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">10</span>平日有染髮/美甲/美睫的習慣嗎？</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+        <div class="measure-item"><span class="measure-label">染髮</span><span style="font-size:12px;color:var(--warm-gray);">每</span><input type="number" placeholder="—" style="max-width:55px;" id="q10h-f"><span style="font-size:12px;color:var(--warm-gray);">個月1次，花費</span><input type="text" placeholder="—元" style="max-width:75px;" id="q10h-c"></div>
+        <div class="measure-item"><span class="measure-label">美甲</span><span style="font-size:12px;color:var(--warm-gray);">每</span><input type="number" placeholder="—" style="max-width:55px;" id="q10n-f"><span style="font-size:12px;color:var(--warm-gray);">個月1次，花費</span><input type="text" placeholder="—元" style="max-width:75px;" id="q10n-c"></div>
+        <div class="measure-item"><span class="measure-label">美睫</span><span style="font-size:12px;color:var(--warm-gray);">每</span><input type="number" placeholder="—" style="max-width:55px;" id="q10l-f"><span style="font-size:12px;color:var(--warm-gray);">個月1次，花費</span><input type="text" placeholder="—元" style="max-width:75px;" id="q10l-c"></div>
+      </div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">11</span>平日有化妝的習慣嗎？</div>
+      <div class="q-options" id="q11"><div class="opt-btn" onclick="pickOne(this,'q11')">無習慣</div><div class="opt-btn" onclick="pickOne(this,'q11')">僅重要場合</div><div class="opt-btn" onclick="pickOne(this,'q11')">每週1-2次</div><div class="opt-btn" onclick="pickOne(this,'q11')">幾乎每天</div></div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">12</span>你常用的化妝品有什麼項目：</div>
+      <div class="q-options" id="q12">
+        <div class="opt-btn" onclick="this.classList.toggle('on')">防晒</div><div class="opt-btn" onclick="this.classList.toggle('on')">隔離</div><div class="opt-btn" onclick="this.classList.toggle('on')">飾底乳</div><div class="opt-btn" onclick="this.classList.toggle('on')">粉底液</div><div class="opt-btn" onclick="this.classList.toggle('on')">粉餅</div><div class="opt-btn" onclick="this.classList.toggle('on')">蜜粉</div><div class="opt-btn" onclick="this.classList.toggle('on')">眼線</div><div class="opt-btn" onclick="this.classList.toggle('on')">眼影</div><div class="opt-btn" onclick="this.classList.toggle('on')">眉筆</div><div class="opt-btn" onclick="this.classList.toggle('on')">眉粉</div><div class="opt-btn" onclick="this.classList.toggle('on')">腮紅</div><div class="opt-btn" onclick="this.classList.toggle('on')">口紅</div><div class="opt-btn" onclick="this.classList.toggle('on')">修容</div>
+      </div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">13</span>化妝品購買來源：</div>
+      <div class="q-options" id="q13"><div class="opt-btn" onclick="this.classList.toggle('on')">開架</div><div class="opt-btn" onclick="this.classList.toggle('on')">專櫃</div><div class="opt-btn" onclick="this.classList.toggle('on')">親友提供</div><div class="opt-btn" onclick="this.classList.toggle('on')">其他</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">價值觀 & 期望</div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">14</span>你認為運用適量衣物打造多種場景穿搭，是節省治裝費的實用方法嗎？</div>
+      <div class="q-options" id="q14"><div class="opt-btn" onclick="pickOne(this,'q14')">A. 沒錯！我認同</div><div class="opt-btn" onclick="pickOne(this,'q14')">B. 我喜歡買買買！！！</div></div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">15</span>你希望透過個人色彩能替自己帶來什麼改變？（可複選）</div>
+      <div class="q-options" id="q15">
+        <div class="opt-btn" onclick="this.classList.toggle('on')">A. 成為穿衣指南</div><div class="opt-btn" onclick="this.classList.toggle('on')">B. 解決選色障礙</div><div class="opt-btn" onclick="this.classList.toggle('on')">C. 染對亮麗的髮色</div><div class="opt-btn" onclick="this.classList.toggle('on')">D. 不再買錯衣服，理性消費</div><div class="opt-btn" onclick="this.classList.toggle('on')">E. 配件飾品輕鬆選</div><div class="opt-btn" onclick="this.classList.toggle('on')">F. 化妝品再也不選錯色</div>
+      </div>
+      <div class="fg" style="margin-top:10px;"><label>G. 其他</label><input id="q15o" type="text" placeholder="自行填寫"></div>
+    </div>
+    <div class="q-row">
+      <div class="q-text"><span class="q-num">16</span>在你得到色彩收穫時，你也期望能影響身邊的人嗎？</div>
+      <div class="q-options" id="q16"><div class="opt-btn" onclick="pickOne(this,'q16')">是，很希望</div><div class="opt-btn" onclick="pickOne(this,'q16')">看情況</div><div class="opt-btn" onclick="pickOne(this,'q16')">目前只想改變自己</div></div>
+    </div>
+  </div>
+  <div class="nav-row"><button class="btn btn-sec" onclick="go(0)">← 上一步</button><button class="btn btn-pri" onclick="go(2)">下一步 →</button></div>
+</div>
+
+<!-- ══ P2 形象目標 ══ -->
+<div class="page" id="p2">
+  <div class="sec-label">Step 03 · 形象目標</div>
+  <div class="sec-title">目前形象與目標形象</div>
+  <div class="card">
+    <div class="card-title">① 當前形象描述（可複選）</div>
+    <div class="chips" id="curr-chips">
+      <div class="chip" onclick="toggleC(this)">可愛</div><div class="chip" onclick="toggleC(this)">樸素</div><div class="chip" onclick="toggleC(this)">完美</div><div class="chip" onclick="toggleC(this)">守原則</div><div class="chip" onclick="toggleC(this)">誠實</div><div class="chip" onclick="toggleC(this)">高雅</div><div class="chip" onclick="toggleC(this)">嚴謹</div><div class="chip" onclick="toggleC(this)">認真</div><div class="chip" onclick="toggleC(this)">爽朗</div><div class="chip" onclick="toggleC(this)">安心</div><div class="chip" onclick="toggleC(this)">優雅</div><div class="chip" onclick="toggleC(this)">信賴</div><div class="chip" onclick="toggleC(this)">親近</div><div class="chip" onclick="toggleC(this)">傳統</div><div class="chip" onclick="toggleC(this)">威嚴</div><div class="chip" onclick="toggleC(this)">品味</div><div class="chip" onclick="toggleC(this)">搖滾</div><div class="chip" onclick="toggleC(this)">狂野</div><div class="chip" onclick="toggleC(this)">身段柔軟</div><div class="chip" onclick="toggleC(this)">華麗</div><div class="chip" onclick="toggleC(this)">行動派</div><div class="chip" onclick="toggleC(this)">活力</div><div class="chip" onclick="toggleC(this)">領袖氣質</div><div class="chip" onclick="toggleC(this)">創新</div><div class="chip" onclick="toggleC(this)">性感</div><div class="chip" onclick="toggleC(this)">極簡</div><div class="chip" onclick="toggleC(this)">酷</div><div class="chip" onclick="toggleC(this)">洗鍊</div><div class="chip" onclick="toggleC(this)">聰明</div><div class="chip" onclick="toggleC(this)">幹練</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">② 理想形象描述（可複選）</div>
+    <div class="chips" id="ideal-chips">
+      <div class="chip" onclick="toggleC(this)">可愛</div><div class="chip" onclick="toggleC(this)">樸素</div><div class="chip" onclick="toggleC(this)">完美</div><div class="chip" onclick="toggleC(this)">守原則</div><div class="chip" onclick="toggleC(this)">誠實</div><div class="chip" onclick="toggleC(this)">高雅</div><div class="chip" onclick="toggleC(this)">嚴謹</div><div class="chip" onclick="toggleC(this)">認真</div><div class="chip" onclick="toggleC(this)">爽朗</div><div class="chip" onclick="toggleC(this)">安心</div><div class="chip" onclick="toggleC(this)">優雅</div><div class="chip" onclick="toggleC(this)">信賴</div><div class="chip" onclick="toggleC(this)">親近</div><div class="chip" onclick="toggleC(this)">傳統</div><div class="chip" onclick="toggleC(this)">威嚴</div><div class="chip" onclick="toggleC(this)">品味</div><div class="chip" onclick="toggleC(this)">搖滾</div><div class="chip" onclick="toggleC(this)">狂野</div><div class="chip" onclick="toggleC(this)">身段柔軟</div><div class="chip" onclick="toggleC(this)">華麗</div><div class="chip" onclick="toggleC(this)">行動派</div><div class="chip" onclick="toggleC(this)">活力</div><div class="chip" onclick="toggleC(this)">領袖氣質</div><div class="chip" onclick="toggleC(this)">創新</div><div class="chip" onclick="toggleC(this)">性感</div><div class="chip" onclick="toggleC(this)">極簡</div><div class="chip" onclick="toggleC(this)">酷</div><div class="chip" onclick="toggleC(this)">洗鍊</div><div class="chip" onclick="toggleC(this)">聰明</div><div class="chip" onclick="toggleC(this)">幹練</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">③ 差距評估</div>
+    <div class="scale-wrap">
+      <div class="scale-hd"><span>1 差距很小</span><span class="scale-val" id="gap-v">3</span><span style="font-size:11px;color:var(--warm-gray);">分（5最大）</span><span>5 差距很大</span></div>
+      <input type="range" min="1" max="5" value="3" oninput="updateGap(this.value)">
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--border);margin-top:2px;"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+    </div>
+    <div id="gap-hint" style="margin-top:8px;padding:8px 12px;background:var(--rose-pale);border-radius:6px;font-size:12px;color:var(--rose);display:none;"></div>
+    <div class="row col1" style="margin-top:12px;">
+      <div class="fg"><label>形象目標說明</label><textarea id="gap-desc" placeholder="例：目前形象較樸素，希望增添時尚感和專業感..."></textarea></div>
+    </div>
+    <div style="margin-top:12px;">
+      <label style="font-size:11px;color:var(--warm-gray);display:block;margin-bottom:8px;">希望這次服務幫助你實現（可複選）</label>
+      <div class="chips">
+        <div class="chip" onclick="this.classList.toggle('on')">提升職場專業形象</div><div class="chip" onclick="this.classList.toggle('on')">建立鮮明個人品牌</div><div class="chip" onclick="this.classList.toggle('on')">吸引更多合作機會</div><div class="chip" onclick="this.classList.toggle('on')">提升社群媒體吸引力</div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-row"><button class="btn btn-sec" onclick="go(1)">← 上一步</button><button class="btn btn-pri" onclick="go(3)">下一步 →</button></div>
+</div>
+
+<!-- ══ P3 場合∕MMT ══ -->
+<div class="page" id="p3">
+  <div class="sec-label">Step 04 · 場合與天賦</div>
+  <div class="sec-title">場合優先排序 & MMT天賦設計</div>
+  <div class="card">
+    <div class="card-title">預計優先規劃穿搭風格的場合（↑↓ 調整順序）</div>
+    <div style="font-size:12px;color:var(--warm-gray);margin-bottom:10px;">第 1 位 = 最優先規劃的場合</div>
+    <div id="occasion-sort" style="display:flex;flex-direction:column;gap:8px;">
+      <div class="sort-item" data-val="上班場合（辦公室 / 商務會議）"><span class="sort-rank">1</span><span class="sort-icon">💼</span><span class="sort-text">上班場合（辦公室 / 商務會議）</span><div style="display:flex;flex-direction:column;gap:2px;margin-left:auto;"><button class="sort-arrow-btn" onclick="moveItem(this,-1)">▲</button><button class="sort-arrow-btn" onclick="moveItem(this,1)">▼</button></div></div>
+      <div class="sort-item" data-val="休閒場合（朋友聚會 / 簡單約會）"><span class="sort-rank">2</span><span class="sort-icon">🌿</span><span class="sort-text">休閒場合（朋友聚會 / 簡單約會）</span><div style="display:flex;flex-direction:column;gap:2px;margin-left:auto;"><button class="sort-arrow-btn" onclick="moveItem(this,-1)">▲</button><button class="sort-arrow-btn" onclick="moveItem(this,1)">▼</button></div></div>
+      <div class="sort-item" data-val="正式場合（婚禮 / 宴會 / 演講）"><span class="sort-rank">3</span><span class="sort-icon">🥂</span><span class="sort-text">正式場合（婚禮 / 宴會 / 演講）</span><div style="display:flex;flex-direction:column;gap:2px;margin-left:auto;"><button class="sort-arrow-btn" onclick="moveItem(this,-1)">▲</button><button class="sort-arrow-btn" onclick="moveItem(this,1)">▼</button></div></div>
+      <div class="sort-item" data-val="自媒體拍攝 / 直播"><span class="sort-rank">4</span><span class="sort-icon">📱</span><span class="sort-text">自媒體拍攝 / 直播</span><div style="display:flex;flex-direction:column;gap:2px;margin-left:auto;"><button class="sort-arrow-btn" onclick="moveItem(this,-1)">▲</button><button class="sort-arrow-btn" onclick="moveItem(this,1)">▼</button></div></div>
+    </div>
+    <div class="row col1" style="margin-top:12px;"><div class="fg"><label>其他場合補充</label><input id="occasion-other" type="text" placeholder="補充說明"></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">MMT 你的天賦設計</div>
+    <div style="margin-bottom:12px;padding:10px 14px;background:var(--light-gray);border-radius:8px;font-size:12px;color:var(--warm-gray);line-height:1.8;">測驗連結：<a href="https://one-mercury.com/" target="_blank" rel="noopener noreferrer" style="color:var(--rose);font-weight:600;text-decoration:none;">one-mercury.com ↗</a>（另開視窗）</div>
+    <div style="font-size:12px;color:var(--warm-gray);margin-bottom:10px;">四種能量百分比合計應為 100%</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="mmt-card wind"><div class="mmt-icon">🌬️</div><div class="mmt-name">風能量</div><div class="mmt-desc">思考・溝通・創意</div><div class="mmt-input-wrap"><input id="mmt-wind" type="number" min="0" max="100" placeholder="0" oninput="updateMMT()"><span class="mmt-pct">%</span></div></div>
+      <div class="mmt-card fire"><div class="mmt-icon">🔥</div><div class="mmt-name">火能量</div><div class="mmt-desc">行動・熱情・領導</div><div class="mmt-input-wrap"><input id="mmt-fire" type="number" min="0" max="100" placeholder="0" oninput="updateMMT()"><span class="mmt-pct">%</span></div></div>
+      <div class="mmt-card water"><div class="mmt-icon">💧</div><div class="mmt-name">水能量</div><div class="mmt-desc">感受・共情・流動</div><div class="mmt-input-wrap"><input id="mmt-water" type="number" min="0" max="100" placeholder="0" oninput="updateMMT()"><span class="mmt-pct">%</span></div></div>
+      <div class="mmt-card earth"><div class="mmt-icon">🌱</div><div class="mmt-name">土能量</div><div class="mmt-desc">穩定・執行・踏實</div><div class="mmt-input-wrap"><input id="mmt-earth" type="number" min="0" max="100" placeholder="0" oninput="updateMMT()"><span class="mmt-pct">%</span></div></div>
+    </div>
+    <div id="mmt-bar-wrap" style="margin-top:12px;display:none;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--warm-gray);">能量分布</span><span id="mmt-total-lbl" style="font-weight:600;"></span></div>
+      <div style="display:flex;border-radius:6px;overflow:hidden;height:10px;">
+        <div id="mb-wind" style="background:#94B8D4;transition:width 0.3s;"></div><div id="mb-fire" style="background:#E88060;transition:width 0.3s;"></div><div id="mb-water" style="background:#6AB4C8;transition:width 0.3s;"></div><div id="mb-earth" style="background:#8DB88A;transition:width 0.3s;"></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-row"><button class="btn btn-sec" onclick="go(2)">← 上一步</button><button class="btn btn-pri" onclick="go(4)">下一步 →</button></div>
+</div>
+
+<!-- ══ P4 風格量表① 外表 ══ -->
+<div class="page" id="p4">
+  <div class="sec-label">Step 05 · 個人風格指標量表 1/3</div>
+  <div class="sec-title">外表特色</div>
+  <div class="sec-desc">依照你的外表特色在滑桿上標出位置。1-2=浪漫型 3-4=典雅型 5-6=輕鬆自然型 7-8=戲劇型</div>
+  <div class="card">
+    <div class="card-title">外表特色指標（共10項）</div>
+    <table class="style-table"><tbody>
+      <tr><td>臉型</td><td><span class="style-val" id="s1-0v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,0,1)"></td><td>偏方∕直線</td></tr>
+      <tr><td>臉部骨骼</td><td><span class="style-val" id="s1-1v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,1,1)"></td><td>骨頭明顯∕俐落</td></tr>
+      <tr><td>眼睛形狀</td><td><span class="style-val" id="s1-2v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,2,1)"></td><td>偏細∕弧度小</td></tr>
+      <tr><td>眼神</td><td><span class="style-val" id="s1-3v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,3,1)"></td><td>直接</td></tr>
+      <tr><td>鼻樑</td><td><span class="style-val" id="s1-4v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,4,1)"></td><td>線條俐落</td></tr>
+      <tr><td>鼻頭</td><td><span class="style-val" id="s1-5v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,5,1)"></td><td>偏直∕挺∕尖</td></tr>
+      <tr><td>嘴唇</td><td><span class="style-val" id="s1-6v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,6,1)"></td><td>弧度較平∕偏薄</td></tr>
+      <tr><td>牙齒</td><td><span class="style-val" id="s1-7v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,7,1)"></td><td>較厚或粗</td></tr>
+      <tr><td>皮膚</td><td><span class="style-val" id="s1-8v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,8,1)"></td><td>健康膚色</td></tr>
+      <tr><td>身型</td><td><span class="style-val" id="s1-9v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,9,1)"></td><td>多骨∕強壯</td></tr>
+    </tbody></table>
+    <div style="font-size:10px;color:var(--warm-gray);margin-top:6px;">← 偏圓∕柔和 · 骨頭不明顯 (1-2) &nbsp;⟵ 滑動 ⟶&nbsp; (7-8) 別具特色∕極致表現 →</div>
+    <div class="type-summary">
+      <div class="type-box t1"><div class="type-name">浪漫型 1-2</div><div class="type-count" id="p4-t1">0</div></div>
+      <div class="type-box t2"><div class="type-name">典雅型 3-4</div><div class="type-count" id="p4-t2">0</div></div>
+      <div class="type-box t3"><div class="type-name">輕鬆自然 5-6</div><div class="type-count" id="p4-t3">0</div></div>
+      <div class="type-box t4"><div class="type-name">戲劇型 7-8</div><div class="type-count" id="p4-t4">0</div></div>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--warm-gray);">若外表年輕∕體態嬌小∕氣質清新，則為其相對的迷你版本。</div>
+  </div>
+  <div class="nav-row"><button class="btn btn-sec" onclick="go(3)">← 上一步</button><button class="btn btn-pri" onclick="go(5)">下一步 →</button></div>
+</div>
+
+<!-- ══ P5 風格量表② 個性 ══ -->
+<div class="page" id="p5">
+  <div class="sec-label">Step 06 · 個人風格指標量表 2/3</div>
+  <div class="sec-title">個性 · 肢體語言</div>
+  <div class="sec-desc">依照你的個性/肢體語言，標出最能形容你的位置。</div>
+  <div class="card">
+    <div class="card-title">個性∕肢體語言指標（共11項）</div>
+    <table class="style-table"><tbody>
+      <tr><td>聲音</td><td><span class="style-val" id="s2-0v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,0,2)"></td><td>渾厚∕低</td></tr>
+      <tr><td>語調</td><td><span class="style-val" id="s2-1v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,1,2)"></td><td>熱情∕強烈</td></tr>
+      <tr><td>遣詞用字</td><td><span class="style-val" id="s2-2v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,2,2)"></td><td>語不驚人死不休</td></tr>
+      <tr><td>走路</td><td><span class="style-val" id="s2-3v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,3,2)"></td><td>有活力∕動感十足</td></tr>
+      <tr><td>肢體語言</td><td><span class="style-val" id="s2-4v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,4,2)"></td><td>強烈∕大∕明確</td></tr>
+      <tr><td>你的個性</td><td><span class="style-val" id="s2-5v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,5,2)"></td><td>強烈</td></tr>
+      <tr><td>何者最像你</td><td><span class="style-val" id="s2-6v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,6,2)"></td><td>前衛∕創意∕勇於展現</td></tr>
+      <tr><td>喜歡的首飾</td><td><span class="style-val" id="s2-7v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,7,2)"></td><td>誇張時髦∕大</td></tr>
+      <tr><td>別人怎麼看你</td><td><span class="style-val" id="s2-8v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,8,2)"></td><td>獨特耀眼</td></tr>
+      <tr><td>穿什麼好看</td><td><span class="style-val" id="s2-9v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,9,2)"></td><td>時髦有特色的衣服</td></tr>
+      <tr><td>你覺得你是</td><td><span class="style-val" id="s2-10v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,10,2)"></td><td>衝動大膽主動有特色</td></tr>
+    </tbody></table>
+    <div class="type-summary">
+      <div class="type-box t1"><div class="type-name">浪漫型</div><div class="type-count" id="p5-t1">0</div></div>
+      <div class="type-box t2"><div class="type-name">典雅型</div><div class="type-count" id="p5-t2">0</div></div>
+      <div class="type-box t3"><div class="type-name">輕鬆自然</div><div class="type-count" id="p5-t3">0</div></div>
+      <div class="type-box t4"><div class="type-name">戲劇型</div><div class="type-count" id="p5-t4">0</div></div>
+    </div>
+  </div>
+  <div class="nav-row"><button class="btn btn-sec" onclick="go(4)">← 上一步</button><button class="btn btn-pri" onclick="go(6)">下一步 →</button></div>
+</div>
+
+<!-- ══ P6 風格量表③ 衣著 ══ -->
+<div class="page" id="p6">
+  <div class="sec-label">Step 07 · 個人風格指標量表 3/3</div>
+  <div class="sec-title">衣著偏好</div>
+  <div class="card">
+    <div class="card-title">衣著偏好指標（共10項）</div>
+    <table class="style-table"><tbody>
+      <tr><td>線條</td><td><span class="style-val" id="s3-0v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,0,3)"></td><td>直線</td></tr>
+      <tr><td>形狀</td><td><span class="style-val" id="s3-1v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,1,3)"></td><td>方形∕陽剛</td></tr>
+      <tr><td>顏色</td><td><span class="style-val" id="s3-2v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,2,3)"></td><td>強烈或深的顏色</td></tr>
+      <tr><td>搭配對比</td><td><span class="style-val" id="s3-3v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,3,3)"></td><td>大膽對比</td></tr>
+      <tr><td>圖案主題</td><td><span class="style-val" id="s3-4v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,4,3)"></td><td>強烈圖形</td></tr>
+      <tr><td>設計偏好</td><td><span class="style-val" id="s3-5v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,5,3)"></td><td>引人注目的裝飾</td></tr>
+      <tr><td>愛戴的首飾</td><td><span class="style-val" id="s3-6v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,6,3)"></td><td>誇張時髦</td></tr>
+      <tr><td>整體穿著</td><td><span class="style-val" id="s3-7v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,7,3)"></td><td>時髦大膽</td></tr>
+      <tr><td>你的彩妝</td><td><span class="style-val" id="s3-8v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,8,3)"></td><td>時髦彩妝或濃妝</td></tr>
+      <tr><td>你的髮型</td><td><span class="style-val" id="s3-9v">4</span><input class="style-slider" type="range" min="1" max="8" value="4" oninput="uSR(this,9,3)"></td><td>時髦髮型∕髮色</td></tr>
+    </tbody></table>
+    <div class="type-summary">
+      <div class="type-box t1"><div class="type-name">浪漫型</div><div class="type-count" id="p6-t1">0</div></div>
+      <div class="type-box t2"><div class="type-name">典雅型</div><div class="type-count" id="p6-t2">0</div></div>
+      <div class="type-box t3"><div class="type-name">輕鬆自然</div><div class="type-count" id="p6-t3">0</div></div>
+      <div class="type-box t4"><div class="type-name">戲劇型</div><div class="type-count" id="p6-t4">0</div></div>
+    </div>
+  </div>
+  <!-- 三表綜合 -->
+  <div class="card" style="background:var(--lavender);border-color:var(--lavender-mid);">
+    <div class="card-title" style="color:#6040A0;">三張量表綜合統計</div>
+    <div class="type-summary">
+      <div class="type-box t1"><div class="type-name">浪漫型</div><div class="type-count" id="tot-t1">0</div><div style="font-size:10px;color:var(--warm-gray);">個</div></div>
+      <div class="type-box t2"><div class="type-name">典雅型</div><div class="type-count" id="tot-t2">0</div><div style="font-size:10px;color:var(--warm-gray);">個</div></div>
+      <div class="type-box t3"><div class="type-name">輕鬆自然</div><div class="type-count" id="tot-t3">0</div><div style="font-size:10px;color:var(--warm-gray);">個</div></div>
+      <div class="type-box t4"><div class="type-name">戲劇型</div><div class="type-count" id="tot-t4">0</div><div style="font-size:10px;color:var(--warm-gray);">個</div></div>
+    </div>
+    <div style="margin-top:10px;font-size:13px;">主類型：<strong id="main-type" style="color:var(--rose);">—</strong>&nbsp;&nbsp;次多型：<strong id="sub-type">—</strong></div>
+  </div>
+  <div class="nav-row"><button class="btn btn-sec" onclick="go(5)">← 上一步</button><button class="btn btn-pri" onclick="go(7)">下一步 →</button></div>
+</div>
+
+<!-- ══ P7 色彩診斷 ══ -->
+<div class="page" id="p7">
+  <div class="sec-label">Step 08 · 色彩診斷</div>
+  <div class="sec-title">個人色彩系統</div>
+  <div class="sec-desc">教練服務時填寫，包含膚色測量數值與色調分析。</div>
+  <div class="card">
+    <div class="card-title">膚色測量（L*A*B*）</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div class="fg"><label>膚色測量結果 · 1. 喜好</label>
+        <div style="display:flex;gap:7px;margin-top:5px;">
+          <div class="season-btn" onclick="pickSeason(this,'s-pref','春')" style="flex:1;">🌸 春</div><div class="season-btn" onclick="pickSeason(this,'s-pref','夏')" style="flex:1;">🌊 夏</div><div class="season-btn" onclick="pickSeason(this,'s-pref','秋')" style="flex:1;">🍂 秋</div><div class="season-btn" onclick="pickSeason(this,'s-pref','冬')" style="flex:1;">❄️ 冬</div>
+        </div>
+      </div>
+      <div class="fg"><label>膚色測量結果 · 2. 性格 <span id="bare-auto" style="display:none;font-size:10px;color:var(--rose);">⟵ 已根據L*A*B*自動選取</span></label>
+        <div style="display:flex;gap:7px;margin-top:5px;">
+          <div class="season-btn" onclick="pickSeason(this,'s-bare','春')" id="bare-春" style="flex:1;">🌸 春</div><div class="season-btn" onclick="pickSeason(this,'s-bare','夏')" id="bare-夏" style="flex:1;">🌊 夏</div><div class="season-btn" onclick="pickSeason(this,'s-bare','秋')" id="bare-秋" style="flex:1;">🍂 秋</div><div class="season-btn" onclick="pickSeason(this,'s-bare','冬')" id="bare-冬" style="flex:1;">❄️ 冬</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr) repeat(3,1fr);gap:8px;margin-bottom:10px;">
+      <div class="auto-box" style="border-radius:8px;padding:8px 10px;"><div style="font-size:10px;color:var(--warm-gray);margin-bottom:4px;">L *（明度）</div><input id="lab-l" type="number" step="0.1" placeholder="0–100" style="background:white;" oninput="calcLAB()"></div>
+      <div class="auto-box" style="border-radius:8px;padding:8px 10px;"><div style="font-size:10px;color:var(--warm-gray);margin-bottom:4px;">A *（紅綠）</div><input id="lab-a" type="number" step="0.1" placeholder="-128–127" style="background:white;" oninput="calcLAB()"></div>
+      <div class="auto-box" style="border-radius:8px;padding:8px 10px;"><div style="font-size:10px;color:var(--warm-gray);margin-bottom:4px;">B *（黃藍）</div><input id="lab-b" type="number" step="0.1" placeholder="-128–127" style="background:white;" oninput="calcLAB()"></div>
+      <div class="auto-box" style="border-radius:8px;padding:8px 10px;"><div style="font-size:10px;color:var(--warm-gray);margin-bottom:4px;">B-A * 差值</div><input id="lab-ba" type="text" class="auto-field" readonly placeholder="—" style="padding:2px 0!important;font-size:14px;color:var(--rose);font-weight:700;"></div>
+      <div class="auto-box" style="border-radius:8px;padding:8px 10px;"><div style="font-size:10px;color:var(--warm-gray);margin-bottom:4px;">明度判斷</div><input id="lab-bright" type="text" class="auto-field" readonly placeholder="—" style="padding:2px 0!important;font-size:12px;"></div>
+      <div class="auto-box" style="border-radius:8px;padding:8px 10px;"><div style="font-size:10px;color:var(--warm-gray);margin-bottom:4px;">建議季型</div><input id="lab-season" type="text" class="auto-field" readonly placeholder="—" style="padding:2px 0!important;font-size:15px;font-weight:700;color:var(--rose);"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+      <div class="auto-box" style="border-radius:8px;padding:8px 10px;"><div style="font-size:10px;color:var(--warm-gray);margin-bottom:4px;">隔離霜建議</div><input id="primer" type="text" class="auto-field" readonly placeholder="—" style="padding:2px 0!important;font-size:13px;font-weight:600;"></div>
+      <div class="auto-box" style="border-radius:8px;padding:8px 10px;"><div style="font-size:10px;color:var(--warm-gray);margin-bottom:4px;">粉底建議</div><input id="foundation" type="text" class="auto-field" readonly placeholder="—" style="padding:2px 0!important;font-size:13px;font-weight:600;"></div>
+      <div class="auto-box" style="border-radius:8px;padding:8px 10px;"><div style="font-size:10px;color:var(--warm-gray);margin-bottom:4px;">高光∕修容色調</div><input id="highlight" type="text" class="auto-field" readonly placeholder="—" style="padding:2px 0!important;font-size:13px;font-weight:600;"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">色調分析（教練填寫）</div>
+    <div style="margin-bottom:14px;">
+      <label style="font-size:11px;color:var(--warm-gray);display:block;margin-bottom:7px;font-weight:600;">01 日常色調 · 色相（選季節）</label>
+      <div style="display:flex;gap:8px;">
+        <div class="season-btn" onclick="pickHue(this,'春')" id="hue-春" style="flex:1;padding:9px 4px;">🌸 春</div>
+        <div class="season-btn" onclick="pickHue(this,'夏')" id="hue-夏" style="flex:1;padding:9px 4px;">🌊 夏</div>
+        <div class="season-btn" onclick="pickHue(this,'秋')" id="hue-秋" style="flex:1;padding:9px 4px;">🍂 秋</div>
+        <div class="season-btn" onclick="pickHue(this,'冬')" id="hue-冬" style="flex:1;padding:9px 4px;">❄️ 冬</div>
+      </div>
+    </div>
+    <div style="margin-bottom:14px;padding:12px;background:var(--light-gray);border-radius:8px;min-height:46px;">
+      <label style="font-size:11px;color:var(--warm-gray);display:block;margin-bottom:7px;">色調類型（選一個）</label>
+      <div id="hue-subtypes" style="display:flex;gap:8px;flex-wrap:wrap;"><div style="font-size:12px;color:var(--warm-gray);">請先選擇上方季節</div></div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label style="font-size:11px;color:var(--warm-gray);display:block;margin-bottom:7px;font-weight:600;">01 日常色調 · 類型（從10色中選3個主推色）</label>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;" id="color10-chips">
+        <div class="color10-chip" onclick="toggleColor10(this)">紅</div><div class="color10-chip" onclick="toggleColor10(this)">橙</div><div class="color10-chip" onclick="toggleColor10(this)">黃</div><div class="color10-chip" onclick="toggleColor10(this)">黃綠</div><div class="color10-chip" onclick="toggleColor10(this)">綠</div><div class="color10-chip" onclick="toggleColor10(this)">藍綠</div><div class="color10-chip" onclick="toggleColor10(this)">藍</div><div class="color10-chip" onclick="toggleColor10(this)">藍紫</div><div class="color10-chip" onclick="toggleColor10(this)">紫</div><div class="color10-chip" onclick="toggleColor10(this)">紫紅</div>
+      </div>
+      <div style="font-size:11px;color:var(--warm-gray);margin-top:5px;">已選 <span id="c10-cnt">0</span> / 3 個</div>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:14px;">
+      <label style="font-size:11px;color:var(--warm-gray);display:block;margin-bottom:10px;font-weight:600;">02 季節色調（其餘三個季節各選一個色調類型）</label>
+      <div id="season02-rows" style="display:flex;flex-direction:column;gap:10px;"><div style="font-size:12px;color:var(--warm-gray);">請先選擇上方「01日常色調」的季節</div></div>
+    </div>
+    <div class="row col2" style="margin-top:14px;">
+      <div class="fg"><label>03 中性色建議</label><input id="neutral-color" type="text" placeholder="例：灰白、駝色、霧藍"></div>
+      <div class="fg"><label>04 西裝色建議</label><input id="suit-color" type="text" placeholder="例：深藍、炭灰"></div>
+    </div>
+    <div class="row col2">
+      <div class="fg"><label>05 髮色建議（2個）</label><input id="hair-color" type="text" placeholder="例：栗棕、深咖啡"></div>
+      <div class="fg"><label>06 飾品色建議（2個）</label><input id="acc-color" type="text" placeholder="例：金色、玫瑰金"></div>
+    </div>
+    <div class="row col2">
+      <div class="fg"><label>07 彩妝色系</label><input id="makeup-color" type="text" placeholder="例：珊瑚橘、霧粉調"></div>
+      <div class="fg"><label>08 口紅色系</label><input id="lip-color" type="text" placeholder="例：玫瑰裸色、莓果紅"></div>
+    </div>
+    <div class="row col1">
+      <div class="fg"><label>教練色彩觀察補充</label><textarea id="color-notes" placeholder="例：帶來的衣物中寶藍色上衣讓膚色明顯提亮，建議多往此方向購入..."></textarea></div>
+    </div>
+    <!-- Before / After -->
+    <div style="margin-top:14px;">
+      <div style="font-size:12px;font-weight:600;color:var(--rose);margin-bottom:10px;">Before &amp; After 照片紀錄</div>
+      <div class="ba-grid">
+        <div class="ba-card ba-before"><div class="ba-head">BEFORE</div><div class="ba-drop" id="ba-b-drop" onclick="document.getElementById('ba-b-file').click()"><input type="file" id="ba-b-file" accept="image/*" onchange="previewBA(this,'ba-b-drop')"><div class="ba-drop-icon">📷</div><div class="ba-drop-label">服務前照片</div></div></div>
+        <div class="ba-card ba-after"><div class="ba-head">AFTER ✦</div><div class="ba-drop" id="ba-a-drop" onclick="document.getElementById('ba-a-file').click()"><input type="file" id="ba-a-file" accept="image/*" onchange="previewBA(this,'ba-a-drop')"><div class="ba-drop-icon">✨</div><div class="ba-drop-label">服務後照片</div></div></div>
+      </div>
+      <div class="row col1" style="margin-top:10px;"><div class="fg"><label>客戶心得（服務後原話）</label><textarea id="testimonial" placeholder="例：「原來我一直在選讓自己顯暗沉的顏色！現在買衣服終於有方向了。」"></textarea></div></div>
+    </div>
+  </div>
+  <div class="nav-row"><button class="btn btn-sec" onclick="go(6)">← 上一步</button><button class="btn btn-pri" onclick="go(8)">下一步 →</button></div>
+</div>
+
+<!-- ══ P8 身型測量 ══ -->
+<div class="page" id="p8">
+  <div class="sec-label">Step 09 · 個人身型</div>
+  <div class="sec-title">身型測量與比例分析</div>
+  <div class="card">
+    <div class="card-title">基本身形</div>
+    <div class="row col4">
+      <div class="fg"><label>身高（cm）</label><input id="height" type="number" step="0.1" placeholder="160" oninput="calcBody()"></div>
+      <div class="fg"><label>體重（kg）</label><input id="weight" type="number" step="0.1" placeholder="55" oninput="calcBody()"></div>
+      <div class="fg"><label>BMI</label><div class="auto-box" style="border-radius:8px;padding:1px 0;"><input id="bmi-v" class="auto-field" type="text" readonly placeholder="—"></div></div>
+      <div class="fg"><label>身型類型</label><select id="body-shape"><option value="">請選擇</option><option>沙漏型</option><option>梨型</option><option>蘋果型</option><option>直筒型</option><option>倒三角型</option><option>標準型</option></select></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">橫向尺寸（吋）</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div>
+        <div class="measure-item"><span class="measure-label">頸線</span><input id="neck" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+        <div class="measure-item"><span class="measure-label">肩寬</span><input id="shoulder" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+        <div class="measure-item"><span class="measure-label">背長</span><input id="back-len" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+        <div class="measure-item"><span class="measure-label">上胸圍</span><input id="upper-bust" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+        <div class="measure-item"><span class="measure-label">B 胸圍</span><input id="bust" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+        <div class="measure-item"><span class="measure-label">W 腰圍</span><input id="waist" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+        <div class="measure-item"><span class="measure-label">腹圍</span><input id="abdomen" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+      </div>
+      <div>
+        <div class="measure-item"><span class="measure-label">H 臀圍</span><input id="hip" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+        <div class="measure-item"><span class="measure-label">手臂長（袖長）</span><input id="arm-len" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+        <div class="measure-item"><span class="measure-label">上臂長（至手肘）</span><input id="uarm-len" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+        <div class="measure-item"><span class="measure-label">臂根圍</span><input id="arm-root" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+        <div class="measure-item"><span class="measure-label">掌圍</span><input id="palm" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+        <div class="measure-item"><span class="measure-label">上臂圍</span><input id="uarm-circ" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+        <div class="measure-item"><span class="measure-label">前臀寬</span><input id="front-hip" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"><span class="measure-unit">吋</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">直向測量（cm）</div>
+    <div class="row col4">
+      <div class="fg"><label>*1（頭頂至頭底）</label><input id="v1" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"></div>
+      <div class="fg"><label>*2（頭頂至腰線）</label><input id="v2" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"></div>
+      <div class="fg"><label>*3（頭頂至臀底）</label><input id="v3" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"></div>
+      <div class="fg"><label>*4（頭頂至地面）</label><input id="v4" type="number" step="0.1" placeholder="0.0" oninput="calcBody()"></div>
+    </div>
+    <div class="calc-box">
+      <div class="calc-title">📐 自動比例計算</div>
+      <div class="calc-row"><div class="calc-label">身高 / 4</div><div class="calc-val" id="c-h4">—</div></div>
+      <div class="calc-row"><div class="calc-label">2F (*2)</div><div class="calc-val" id="c-2f">—</div><div id="c-2f-r" class="calc-result" style="display:none;"></div></div>
+      <div class="calc-row"><div class="calc-label">1F (H-2F-*3)</div><div class="calc-val" id="c-1f">—</div><div id="c-1f-r" class="calc-result" style="display:none;"></div></div>
+      <div class="calc-row"><div class="calc-label">B1 (*3-*4)</div><div class="calc-val" id="c-b1">—</div><div id="c-b1-r" class="calc-result" style="display:none;"></div></div>
+      <div class="calc-row"><div class="calc-label">B2 (*4)</div><div class="calc-val" id="c-b2">—</div><div id="c-b2-r" class="calc-result" style="display:none;"></div></div>
+      <div style="border-top:1px solid var(--lavender-mid);margin:8px 0;"></div>
+      <div class="calc-row"><div class="calc-label">腿長 (B1+B2)</div><div class="calc-val" id="c-leg">—</div></div>
+      <div class="calc-row"><div class="calc-label">上身長 (1F+2F)</div><div class="calc-val" id="c-upper">—</div></div>
+      <div class="calc-row"><div class="calc-label">腿長-上身長</div><div class="calc-val" id="c-diff">—</div><div id="c-diff-r" class="calc-result" style="display:none;"></div></div>
+      <div style="border-top:1px solid var(--lavender-mid);margin:8px 0;"></div>
+      <div class="calc-row"><div class="calc-label">B-W（≥6沙漏）</div><div class="calc-val" id="c-bw">—</div><div id="c-bw-r" class="calc-result" style="display:none;"></div></div>
+      <div class="calc-row"><div class="calc-label">H-W（≥7沙漏）</div><div class="calc-val" id="c-hw">—</div><div id="c-hw-r" class="calc-result" style="display:none;"></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">穿著建議（教練填寫）</div>
+    <div class="row col1"><div class="fg"><label>DO — 適合的穿著方向</label><textarea id="body-do" placeholder="例：高腰設計拉長腿線、V領修飾頸部、A字裙強調腰線..."></textarea></div></div>
+    <div class="row col1"><div class="fg"><label>DON'T — 建議避免</label><textarea id="body-dont" placeholder="例：低腰褲、寬鬆直筒上衣、過短的上衣..."></textarea></div></div>
+    <div class="row col1"><div class="fg"><label>最滿意的部位</label><textarea id="body-like" placeholder="例：腰、肩、身高、體重..."></textarea></div></div>
+    <div class="row col1"><div class="fg"><label>最在意的部位</label><textarea id="body-concern" placeholder="例：希望眼睛更有神、希望整體比例更佳..."></textarea></div></div>
+  </div>
+  <div class="nav-row"><button class="btn btn-sec" onclick="go(7)">← 上一步</button><button class="btn btn-pri" onclick="go(9)">下一步 →</button></div>
+</div>
+
+<!-- ══ P9 面部比例 ══ -->
+<div class="page" id="p9">
+  <div class="sec-label">Step 10 · 面部比例</div>
+  <div class="sec-title">臉部比例分析</div>
+  <div class="sec-desc">輸入實際比例，系統自動計算黃金比例等級（S-A-B-C-D-E）。</div>
+  <div class="card">
+    <div class="card-title">臉型風格</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <div class="opt-btn" onclick="pickOne(this,'face-style')">偏可愛型</div>
+      <div class="opt-btn" onclick="pickOne(this,'face-style')">偏成熟型</div>
+      <div class="opt-btn" onclick="pickOne(this,'face-style')">可愛成熟兼具</div>
+    </div>
+    <div class="row col1"><div class="fg"><label>臉型整體印象說明</label><textarea id="face-impression" placeholder="例：臉部偏長的銳利輪廓帶給人冷靜沉穩的印象，中間段較長，視覺焦點集中..."></textarea></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">黃金比例測量</div>
+    <div class="ratio-grid">
+      <div class="ratio-card">
+        <div class="ratio-label">縱向比例（黃金：1：1：1）</div>
+        <div class="ratio-inputs"><input id="fv1" type="number" step="0.1" placeholder="1" style="max-width:56px;" oninput="calcFace()"><span class="ratio-sep">：</span><input id="fv2" type="number" step="0.1" placeholder="1" style="max-width:56px;" oninput="calcFace()"><span class="ratio-sep">：</span><input id="fv3" type="number" step="0.1" placeholder="1" style="max-width:56px;" oninput="calcFace()"></div>
+        <div style="margin-top:8px;"><span style="font-size:11px;color:var(--warm-gray);">等級：</span><span id="fg-v" class="grade-badge">—</span></div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-label">橫向比例（黃金：1：1：1：1）</div>
+        <div class="ratio-inputs"><input id="fh1" type="number" step="0.1" placeholder="1" style="max-width:46px;" oninput="calcFace()"><span class="ratio-sep">：</span><input id="fh2" type="number" step="0.1" placeholder="1" style="max-width:46px;" oninput="calcFace()"><span class="ratio-sep">：</span><input id="fh3" type="number" step="0.1" placeholder="1" style="max-width:46px;" oninput="calcFace()"><span class="ratio-sep">：</span><input id="fh4" type="number" step="0.1" placeholder="1" style="max-width:46px;" oninput="calcFace()"></div>
+        <div style="margin-top:8px;"><span style="font-size:11px;color:var(--warm-gray);">等級：</span><span id="fg-h" class="grade-badge">—</span></div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-label">縱橫比例（黃金：1：1.46）</div>
+        <div class="ratio-inputs"><input id="fvh1" type="number" step="0.01" placeholder="1" style="max-width:60px;" oninput="calcFace()"><span class="ratio-sep">：</span><input id="fvh2" type="number" step="0.01" placeholder="1.46" style="max-width:60px;" oninput="calcFace()"></div>
+        <div style="margin-top:8px;"><span style="font-size:11px;color:var(--warm-gray);">等級：</span><span id="fg-vh" class="grade-badge">—</span></div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-label">左右對稱（黃金：1：1）</div>
+        <div class="ratio-inputs"><input id="flr1" type="number" step="0.01" placeholder="1" style="max-width:60px;" oninput="calcFace()"><span class="ratio-sep">：</span><input id="flr2" type="number" step="0.01" placeholder="1" style="max-width:60px;" oninput="calcFace()"></div>
+        <div style="margin-top:8px;"><span style="font-size:11px;color:var(--warm-gray);">等級：</span><span id="fg-lr" class="grade-badge">—</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">妝容與配件建議（教練填寫）</div>
+    <div class="row col1"><div class="fg"><label>眉毛建議</label><input id="brow-tip" type="text" placeholder="例：水平彎眉或平眉來平衡，眉頭稍向中間..."></div></div>
+    <div class="row col1"><div class="fg"><label>眼妝建議</label><textarea id="eye-tip" placeholder="例：加強眼尾拉長眼睛，眼中加亮色眼影縮短眼距..."></textarea></div></div>
+    <div class="row col1"><div class="fg"><label>高光修容建議</label><textarea id="contour-tip" placeholder="例：鼻樑高光需較細長，臉頰C區加強立體感..."></textarea></div></div>
+    <div class="row col1"><div class="fg"><label>唇妝建議</label><input id="lip-tip" type="text" placeholder="例：以圓滑線條畫厚上唇，不要太深色唇彩..."></div></div>
+    <div class="row col2">
+      <div class="fg"><label>髮型建議</label><textarea id="hair-tip" placeholder="例：空氣瀏海縮短臉部長度，柔和捲髮增加曲線..."></textarea></div>
+      <div class="fg"><label>眼鏡∕配件建議</label><textarea id="accessory-tip" placeholder="例：圓框眼鏡軟化臉部線條，圓形耳環平衡縱向比例..."></textarea></div>
+    </div>
+  </div>
+  <div class="nav-row"><button class="btn btn-sec" onclick="go(8)">← 上一步</button><button class="btn btn-pri" onclick="go(10)">下一步 →</button></div>
+</div>
+
+<!-- ══ P10 品牌定位 ══ -->
+<div class="page" id="p10">
+  <div class="sec-label">Step 11 · 個人品牌定位</div>
+  <div class="sec-title">品牌核心 & 三場合溝通策略</div>
+  <div class="card">
+    <div class="card-title">品牌核心</div>
+    <div class="row col1"><div class="fg"><label>最終確認 Slogan</label><input id="final-slogan" type="text" placeholder="例：我是突破框架的營養界教母"></div></div>
+    <div class="row col1"><div class="fg"><label>品牌代表色（3個）</label><input id="brand-colors" type="text" placeholder="例：黃色、銀色、藍色"></div></div>
+    <div class="row col1"><div class="fg"><label>品牌核心價值說明（結合內外在分析）</label><textarea id="brand-value" placeholder="例：她的核心是『用知識改變生活』，形象策略應圍繞知識權威感與平易近人的溫度..."></textarea></div></div>
+    <div class="row col1"><div class="fg"><label>5個優勢特質（顯性）</label><textarea id="lumina-visible" placeholder="例：邏輯理性、克制內斂、通融隨和、適時應變、隨意靈活"></textarea></div></div>
+    <div class="row col1"><div class="fg"><label>5個待加強特質（隱性）</label><textarea id="lumina-hidden" placeholder="例：紀律驅動、外向、激進求變、富於想像、抽象思維"></textarea></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">三場合品牌溝通策略</div>
+    <div class="scenario-card s1">
+      <div class="scenario-head">🎤 場合一（例：外部媒體宣傳∕訪談）</div>
+      <div class="scenario-body">
+        <div class="row col1"><div class="fg"><label>場合名稱</label><input id="sc1-name" type="text" placeholder="例：外部媒體宣傳∕訪談"></div></div>
+        <div class="row col2">
+          <div class="fg"><label>個人角色</label><input id="sc1-role" type="text" placeholder="例：公司品牌代表、健康與美麗的象徵"></div>
+          <div class="fg"><label>重要對象</label><input id="sc1-target" type="text" placeholder="例：媒體記者、大眾消費者"></div>
+        </div>
+        <div class="row col1"><div class="fg"><label>期望達到的目的∕感覺</label><input id="sc1-goal" type="text" placeholder="例：親切且專業，強化個人品牌的可信度和親和力"></div></div>
+        <div class="row col2">
+          <div class="fg"><label>擬定穿著顏色</label><input id="sc1-color" type="text" placeholder="例：淺藍色、米灰色、銀色"></div>
+          <div class="fg"><label>整體風格</label><input id="sc1-style" type="text" placeholder="例：知性優雅風格"></div>
+        </div>
+        <div class="row col1"><div class="fg"><label>搭配建議</label><textarea id="sc1-tip" placeholder="例：柔和顏色與修身設計，自然透亮妝容，銀色小配件點綴..."></textarea></div></div>
+      </div>
+    </div>
+    <div class="scenario-card s2">
+      <div class="scenario-head">💼 場合二（例：顧問諮詢∕商務會議）</div>
+      <div class="scenario-body">
+        <div class="row col1"><div class="fg"><label>場合名稱</label><input id="sc2-name" type="text" placeholder="例：顧問諮詢∕商務合作會議"></div></div>
+        <div class="row col2">
+          <div class="fg"><label>個人角色</label><input id="sc2-role" type="text" placeholder="例：領域權威、專業顧問"></div>
+          <div class="fg"><label>重要對象</label><input id="sc2-target" type="text" placeholder="例：客戶或企業合作夥伴"></div>
+        </div>
+        <div class="row col1"><div class="fg"><label>期望達到的目的∕感覺</label><input id="sc2-goal" type="text" placeholder="例：展示知識與權威，穩定和可信賴的形象"></div></div>
+        <div class="row col2">
+          <div class="fg"><label>擬定穿著顏色</label><input id="sc2-color" type="text" placeholder="例：白色、淺灰色、品牌色"></div>
+          <div class="fg"><label>整體風格</label><input id="sc2-style" type="text" placeholder="例：簡約時尚風"></div>
+        </div>
+        <div class="row col1"><div class="fg"><label>搭配建議</label><textarea id="sc2-tip" placeholder="例：清爽明亮色調，剪裁精緻的服裝，突顯專業與時尚感..."></textarea></div></div>
+      </div>
+    </div>
+    <div class="scenario-card s3">
+      <div class="scenario-head">🥂 場合三（例：慶典∕社交活動）</div>
+      <div class="scenario-body">
+        <div class="row col1"><div class="fg"><label>場合名稱</label><input id="sc3-name" type="text" placeholder="例：公司慶典∕員工聚會∕社交活動"></div></div>
+        <div class="row col2">
+          <div class="fg"><label>個人角色</label><input id="sc3-role" type="text" placeholder="例：有創意的領導者、親和的品牌代言人"></div>
+          <div class="fg"><label>重要對象</label><input id="sc3-target" type="text" placeholder="例：員工∕合作夥伴∕業界人脈"></div>
+        </div>
+        <div class="row col1"><div class="fg"><label>期望達到的目的∕感覺</label><input id="sc3-goal" type="text" placeholder="例：展現創造力與團隊精神，拉近與人的距離"></div></div>
+        <div class="row col2">
+          <div class="fg"><label>擬定穿著顏色</label><input id="sc3-color" type="text" placeholder="例：品牌色系＋點綴亮色"></div>
+          <div class="fg"><label>整體風格</label><input id="sc3-style" type="text" placeholder="例：創意時尚風"></div>
+        </div>
+        <div class="row col1"><div class="fg"><label>搭配建議</label><textarea id="sc3-tip" placeholder="例：有細節設計感的服裝，溫暖且不失高貴的風格..."></textarea></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-row"><button class="btn btn-sec" onclick="go(9)">← 上一步</button><button class="btn btn-pri" onclick="go(11)">下一步 →</button></div>
+</div>
+
+<!-- ══ P11 授權∕簽名 ══ -->
+<div class="page" id="p11">
+  <div class="sec-label">Step 12 · 授權同意</div>
+  <div class="sec-title">授權確認與簽名</div>
+  <div class="card">
+    <div style="background:#FFF8F0;border:1px solid #F4D9B0;border-radius:10px;padding:16px;">
+      <div style="font-size:13px;font-weight:600;color:var(--charcoal);margin-bottom:8px;">📋 照片與影片授權聲明</div>
+      <div style="font-size:12px;color:var(--warm-gray);line-height:1.8;margin-bottom:12px;">是否同意諮詢及服務過程的照片及影片，授權好圈圈好感形象學苑做為網站、自媒體平台及廣告活動素材使用？（包含 IG、FB、Threads、YouTube 及相關商業用途）</div>
+      <div style="display:flex;gap:10px;">
+        <div class="opt-btn" onclick="pickOne(this,'auth')" data-val="同意" style="flex:1;">✓ 同意授權使用</div>
+        <div class="opt-btn" onclick="pickOne(this,'auth')" data-val="不同意" style="flex:1;">✗ 不同意</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">本人簽名</div>
+    <div class="sig-wrap"><div class="sig-bar"><span>請在下方空白區域簽名</span><span class="sig-clear" onclick="clearSig()">清除重簽</span></div><canvas id="sig" width="820" height="100"></canvas></div>
+    <div class="row col2" style="margin-top:12px;">
+      <div class="fg"><label>簽名日期</label><input id="sig-date" type="date"></div>
+      <div class="fg"><label>90天建檢啟動期間</label><input id="checkin" type="text" placeholder="例：2026/04/07 – 2026/07/07"></div>
+    </div>
+    <div class="row col1"><div class="fg"><label>服務後追蹤備註</label><textarea id="follow-note" placeholder="例：下次30天回訪確認陪購需求，推薦衣櫥規劃到府服務..."></textarea></div></div>
+  </div>
+  <div class="nav-row"><button class="btn btn-sec" onclick="go(10)">← 上一步</button><button class="btn btn-gen" onclick="generateReport()">✦ 生成全方位形象策略報告書</button></div>
+</div>
+
+<!-- ══ P12 報告書 ══ -->
+<div class="page" id="p12">
+  <div class="loading" id="loading"><div class="spinner"></div><div style="font-size:14px;color:var(--warm-gray);">AI 正在生成全方位個人形象策略報告書⋯⋯</div></div>
+  <div class="rpt-wrap" id="report">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
+      <div><div class="sec-label">完成 · 全方位個人形象策略報告書</div><div class="sec-title" style="font-size:19px;margin-bottom:0;">好感力，塑造你的品牌力</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sec" onclick="window.print()">🖨️ 列印</button>
+        <button class="btn btn-save" id="save-btn" onclick="saveToSheet()">💾 儲存到試算表</button>
+        <button class="btn btn-pri" onclick="location.reload()">新增客戶</button>
+      </div>
+    </div>
+    <div class="rpt-page">
+      <div class="rpt-cover">
+        <div class="rpt-cover-badge">✦ HOOO IMAGE · 全方位個人形象策略報告書</div>
+        <div class="rpt-cover-name" id="r-name">—</div>
+        <div class="rpt-cover-subtitle" id="r-slogan">—</div>
+      </div>
+      <div class="rpt-body">
+        <!-- 基本資料 -->
+        <div class="rpt-sec">
+          <div class="rpt-sec-title">基本資料 <em>PROFILE</em></div>
+          <div class="rpt-grid">
+            <div class="rpt-item"><div class="rpt-item-label">職業 / 品牌</div><div class="rpt-item-value" id="r-job">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">服務日期 / 地區</div><div class="rpt-item-value" id="r-date">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">目標受眾</div><div class="rpt-item-value" id="r-audience">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">LINE ID</div><div class="rpt-item-value" id="r-line">—</div></div>
+          </div>
+        </div>
+        <!-- 衣著習慣 -->
+        <div class="rpt-sec">
+          <div class="rpt-sec-title">衣著習慣分析 <em>WARDROBE</em></div>
+          <div class="rpt-grid">
+            <div class="rpt-item"><div class="rpt-item-label">外型滿意度 / 選色困難度</div><div class="rpt-item-value" id="r-q12">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">衣物數量 / 最常穿比例</div><div class="rpt-item-value" id="r-q38">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">衣櫃主要顏色</div><div class="rpt-item-value" id="r-q4">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">採購習慣</div><div class="rpt-item-value" id="r-q59">—</div></div>
+          </div>
+        </div>
+        <!-- 個人品牌定位 -->
+        <div class="rpt-sec">
+          <div class="rpt-sec-title">個人品牌定位 <em>BRAND POSITIONING</em></div>
+          <div class="rpt-grid">
+            <div class="rpt-item full"><div class="rpt-item-label">品牌 Slogan</div><div class="rpt-item-value" id="r-final-slogan" style="font-size:15px;font-weight:600;color:var(--rose);">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">品牌代表色</div><div class="rpt-item-value" id="r-brand-colors">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">MMT 天賦能量</div><div class="rpt-item-value" id="r-mmt">—</div></div>
+            <div class="rpt-item full"><div class="rpt-item-label">5個優勢特質</div><div class="rpt-item-value" id="r-visible">—</div></div>
+            <div class="rpt-item full"><div class="rpt-item-label">品牌核心價值</div><div class="rpt-item-value" id="r-brand-value">—</div></div>
+          </div>
+        </div>
+        <!-- 個人風格類型 -->
+        <div class="rpt-sec">
+          <div class="rpt-sec-title">個人風格類型 <em>STYLE TYPE</em></div>
+          <div class="rpt-grid">
+            <div class="rpt-item"><div class="rpt-item-label">量表①外表</div><div class="rpt-item-value" id="r-style1">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">量表②個性</div><div class="rpt-item-value" id="r-style2">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">量表③衣著</div><div class="rpt-item-value" id="r-style3">—</div></div>
+            <div class="rpt-item" style="background:var(--rose-pale);border:1px solid var(--rose-light);"><div class="rpt-item-label">主風格類型</div><div class="rpt-item-value" id="r-main-type" style="font-size:15px;font-weight:700;color:var(--rose);">—</div></div>
+          </div>
+        </div>
+        <!-- 色彩分析 -->
+        <div class="rpt-sec">
+          <div class="rpt-sec-title">個人色彩分析 <em>COLOR ANALYSIS</em></div>
+          <div class="rpt-grid">
+            <div class="rpt-item"><div class="rpt-item-label">個人色彩季型</div><div class="rpt-item-value" id="r-season" style="font-size:15px;font-weight:700;color:var(--rose);">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">膚色數值 / 粉底建議</div><div class="rpt-item-value" id="r-lab">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">日常色調 / 季節色調</div><div class="rpt-item-value" id="r-daily-hue">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">隔離霜 / 高光</div><div class="rpt-item-value" id="r-primer">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">髮色 / 飾品色</div><div class="rpt-item-value" id="r-hair-acc">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">彩妝 / 口紅色系</div><div class="rpt-item-value" id="r-makeup">—</div></div>
+            <div class="rpt-item full"><div class="rpt-item-label">教練色彩觀察</div><div class="rpt-item-value" id="r-color-notes">—</div></div>
+          </div>
+        </div>
+        <!-- 身型分析 -->
+        <div class="rpt-sec">
+          <div class="rpt-sec-title">身型分析 <em>BODY ANALYSIS</em></div>
+          <div class="rpt-grid">
+            <div class="rpt-item"><div class="rpt-item-label">身高 / 體重 / 身型</div><div class="rpt-item-value" id="r-basic">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">B / W / H（吋）</div><div class="rpt-item-value" id="r-bwh">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">比例分析（偏長∕偏短）</div><div class="rpt-item-value" id="r-ratio">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">B-W / H-W</div><div class="rpt-item-value" id="r-bw-hw">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">✅ DO</div><div class="rpt-item-value" id="r-do">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">🚫 DON'T</div><div class="rpt-item-value" id="r-dont">—</div></div>
+          </div>
+        </div>
+        <!-- 面部比例 -->
+        <div class="rpt-sec">
+          <div class="rpt-sec-title">面部比例分析 <em>FACE ANALYSIS</em></div>
+          <div class="rpt-grid">
+            <div class="rpt-item"><div class="rpt-item-label">臉型整體印象</div><div class="rpt-item-value" id="r-face-imp">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">縱橫∕對稱黃金比例等級</div><div class="rpt-item-value" id="r-face-grade">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">眉毛∕眼妝建議</div><div class="rpt-item-value" id="r-eye-tip">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">髮型∕配件建議</div><div class="rpt-item-value" id="r-hair-tip">—</div></div>
+          </div>
+        </div>
+        <!-- 三場合策略 -->
+        <div class="rpt-sec">
+          <div class="rpt-sec-title">三場合品牌溝通策略 <em>BRAND COMMUNICATION</em></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="rpt-item"><div class="rpt-item-label" id="r-sc1-name">場合一</div><div class="rpt-item-value" id="r-sc1">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label" id="r-sc2-name">場合二</div><div class="rpt-item-value" id="r-sc2">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label" id="r-sc3-name">場合三</div><div class="rpt-item-value" id="r-sc3">—</div></div>
+          </div>
+        </div>
+        <!-- 後續服務 -->
+        <div class="rpt-sec">
+          <div class="rpt-sec-title">服務後續 <em>FOLLOW-UP</em></div>
+          <div class="rpt-grid">
+            <div class="rpt-item"><div class="rpt-item-label">90天建檢期間</div><div class="rpt-item-value" id="r-checkin">—</div></div>
+            <div class="rpt-item"><div class="rpt-item-label">授權同意</div><div class="rpt-item-value" id="r-auth">—</div></div>
+            <div class="rpt-item full"><div class="rpt-item-label">追蹤備註</div><div class="rpt-item-value" id="r-follow">—</div></div>
+          </div>
+        </div>
+        <!-- 教練結語 -->
+        <div class="rpt-sec">
+          <div class="rpt-sec-title">教練給你的話 <em>FROM COACH HOOO</em></div>
+          <div class="closing-box" id="r-closing">—</div>
+        </div>
+      </div>
+      <div class="rpt-footer"><strong>好圈圈好感形象學苑</strong><div id="r-footer">全方位個人形象策略服務 · Hooo 何圈圈</div><div>IG / LINE @hooo_image</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+// ── STATE ──
+let cur = 0;
+const total = 13;
+const styleVals = {1: Array(10).fill(4), 2: Array(11).fill(4), 3: Array(10).fill(4)};
+const allSeasons = ['春','夏','秋','冬'];
+const seasonEmoji = {春:'🌸',夏:'🌊',秋:'🍂',冬:'❄️'};
+const hueSubtypes = {春:['Vivid','Soft','Pale'],夏:['Whitish','Pale','Soft'],秋:['Soft','Dull','Deep'],冬:['Vivid','Deep','Dark']};
+const season02Selected = {};
+let selectedHue = '', selectedSubtype = '';
+let beforeImgSrc = '', afterImgSrc = '';
+let authVal = '—';
+
+// ── NAV ──
+function go(n) {
+  document.getElementById('p'+cur).classList.remove('active');
+  document.getElementById('t'+cur).classList.remove('active');
+  if (n > cur) document.getElementById('t'+cur).classList.add('done');
+  cur = n; document.getElementById('p'+cur).classList.add('active');
+  document.getElementById('t'+cur).classList.add('active');
+  document.getElementById('prog').style.width = ((cur+1)/total*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── HELPERS ──
+function sv(id, val) { document.getElementById(id).textContent = val; }
+function v(id) { return (document.getElementById(id)||{}).value || ''; }
+function toggleC(el) { el.classList.toggle('on'); }
+function pickOne(el, group) {
+  el.closest('.card,.q-row,.page,.scenario-body').querySelectorAll(`[onclick*="'${group}'"]`).forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  if (group === 'auth') authVal = el.dataset.val || el.textContent;
+}
+function pickMax(el, group, max) {
+  const c = el.closest('.q-options'); const sel = c.querySelectorAll('.opt-btn.on');
+  if (!el.classList.contains('on') && sel.length >= max) return;
+  el.classList.toggle('on');
+}
+function getById(id) {
+  return [...(document.getElementById(id)||{querySelectorAll:()=>[]}).querySelectorAll('.opt-btn.on,.chip.on')].map(b=>b.textContent.trim());
+}
+
+// ── GAP ──
+function updateGap(val) {
+  document.getElementById('gap-v').textContent = val;
+  const m = {1:'差距很小，只需微調方向',2:'有些差距，局部調整即可',3:'中等差距，需系統性規劃',4:'差距較大，全面升級建議',5:'差距很大，從零建立完整形象系統'};
+  const d = document.getElementById('gap-hint'); d.textContent = '💡 '+m[val]; d.style.display='block';
+}
+
+// ── SORT ──
+function moveItem(btn, dir) {
+  const item = btn.closest('.sort-item'), c = document.getElementById('occasion-sort');
+  const items = [...c.querySelectorAll('.sort-item')], idx = items.indexOf(item), t = items[idx+dir];
+  if (!t) return; dir===-1 ? c.insertBefore(item,t) : c.insertBefore(t,item);
+  c.querySelectorAll('.sort-item').forEach((x,i)=>x.querySelector('.sort-rank').textContent=i+1);
+}
+
+// ── MMT ──
+function updateMMT() {
+  const vals = ['wind','fire','water','earth'].map(k=>parseFloat(document.getElementById('mmt-'+k).value)||0);
+  const tot = vals.reduce((a,b)=>a+b,0);
+  const bar = document.getElementById('mmt-bar-wrap'), lbl = document.getElementById('mmt-total-lbl');
+  bar.style.display = 'block'; lbl.textContent = '合計：'+tot+'%';
+  lbl.style.color = tot===100?'var(--success)':tot>100?'var(--rose)':'var(--warm-gray)';
+  ['wind','fire','water','earth'].forEach((k,i)=>{ document.getElementById('mb-'+k).style.width = (tot>0?vals[i]/tot*100:0)+'%'; });
+}
+
+// ── STYLE ──
+function uSR(slider, idx, sheet) {
+  const val = parseInt(slider.value);
+  styleVals[sheet][idx] = val;
+  document.getElementById('s'+sheet+'-'+idx+'v').textContent = val;
+  calcSC(sheet); calcTot();
+}
+function calcSC(s) {
+  let c=[0,0,0,0]; styleVals[s].forEach(v=>{ if(v<=2)c[0]++; else if(v<=4)c[1]++; else if(v<=6)c[2]++; else c[3]++; });
+  const pre = 'p'+(s+3)+'-';
+  [1,2,3,4].forEach((t,i)=>{ const el=document.getElementById(pre+'t'+t); if(el) el.textContent=c[i]; });
+}
+function calcTot() {
+  let c=[0,0,0,0];
+  [1,2,3].forEach(s=>styleVals[s].forEach(v=>{ if(v<=2)c[0]++; else if(v<=4)c[1]++; else if(v<=6)c[2]++; else c[3]++; }));
+  [1,2,3,4].forEach((t,i)=>{ const el=document.getElementById('tot-t'+t); if(el) el.textContent=c[i]; });
+  const tn=['浪漫型','典雅型','輕鬆自然型','戲劇型'];
+  const s=[...c.map((v,i)=>({v,i}))].sort((a,b)=>b.v-a.v);
+  document.getElementById('main-type').textContent = tn[s[0].i]+' ('+s[0].v+'個)';
+  document.getElementById('sub-type').textContent = tn[s[1].i]+' ('+s[1].v+'個)';
+}
+
+// ── LAB ──
+function pickSeason(el, group, val) {
+  document.querySelectorAll(`[onclick*="'${group}'"]`).forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+function calcLAB() {
+  const L=parseFloat(v('lab-l')), A=parseFloat(v('lab-a')), B=parseFloat(v('lab-b'));
+  if (isNaN(L)||isNaN(A)||isNaN(B)) return;
+  const ba=parseFloat((B-A).toFixed(2));
+  document.getElementById('lab-ba').value = ba;
+  let bright=''; if(L>=70)bright='非常亮白'; else if(L>=66)bright='亮白'; else if(L>=63)bright='一般膚色'; else if(L>=60)bright='健康膚色'; else bright='偏暗膚色';
+  document.getElementById('lab-bright').value = bright;
+  let sug = ba<5 ? (L<64.4?'冬':'夏') : (L<63.4?'秋':'春');
+  document.getElementById('lab-season').value = sug;
+  allSeasons.forEach(s=>{ const b=document.getElementById('bare-'+s); if(b) b.classList.toggle('on',s===sug); });
+  document.getElementById('bare-auto').style.display='inline';
+  let primer = ba>=4.5&&ba<=5.5?'粉色':ba<4.5?'紫色':'綠色';
+  document.getElementById('primer').value = primer;
+  let fNum=''; if(L>=71)fNum='13'; else if(L>=69)fNum='17'; else if(L>=67)fNum='19'; else if(L>=64)fNum='21'; else if(L>=62)fNum='22'; else if(L>=60)fNum='23'; else if(L>=55)fNum='25(24)'; else fNum='27';
+  let fPfx = ba>=4.5&&ba<=5.5?'中性色 ':ba<4.5?'W':'C';
+  document.getElementById('foundation').value = fPfx+fNum;
+  document.getElementById('highlight').value = primer==='紫色'?'冷色調':primer==='粉色'?'中性色調':'暖色調';
+}
+function pickHue(el, val) {
+  allSeasons.forEach(s=>{ const b=document.getElementById('hue-'+s); if(b) b.classList.remove('on'); });
+  el.classList.add('on'); selectedHue=val; selectedSubtype='';
+  const c=document.getElementById('hue-subtypes');
+  c.innerHTML=(hueSubtypes[val]||[]).map(t=>`<div class="subtype-btn" onclick="pickSubtype(this,'${t}')">${t}</div>`).join('');
+  renderSeason02(val);
+}
+function pickSubtype(el, val) {
+  document.querySelectorAll('#hue-subtypes .subtype-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on'); selectedSubtype=val;
+}
+function renderSeason02(ex) {
+  const c=document.getElementById('season02-rows');
+  const rem=allSeasons.filter(s=>s!==ex);
+  c.innerHTML=rem.map(s=>{
+    const btns=(hueSubtypes[s]||[]).map(t=>`<div class="subtype-btn" onclick="pickS02(this,'${s}','${t}')" id="s02-${s}-${t}">${t}</div>`).join('');
+    return `<div class="season-row-02"><div class="season-row-label">${seasonEmoji[s]} ${s}</div><div class="season-row-btns">${btns}</div></div>`;
+  }).join('');
+}
+function pickS02(el, season, val) {
+  document.querySelectorAll(`[id^="s02-${season}-"]`).forEach(b=>b.classList.remove('on'));
+  el.classList.add('on'); season02Selected[season]=val;
+}
+function toggleColor10(el) {
+  const c=document.getElementById('color10-chips'); const sel=c.querySelectorAll('.color10-chip.on');
+  if(el.classList.contains('on')) el.classList.remove('on');
+  else { if(sel.length>=3) return; el.classList.add('on'); }
+  const n=c.querySelectorAll('.color10-chip.on').length;
+  document.getElementById('c10-cnt').textContent=n;
+  c.querySelectorAll('.color10-chip').forEach(ch=>{ if(!ch.classList.contains('on')&&n>=3) ch.classList.add('disabled'); else ch.classList.remove('disabled'); });
+}
+
+// ── BODY CALC ──
+function calcBody() {
+  const H=parseFloat(v('height')), W=parseFloat(v('weight'));
+  const v1=parseFloat(v('v1')), v2=parseFloat(v('v2')), v3=parseFloat(v('v3')), v4=parseFloat(v('v4'));
+  const bust=parseFloat(v('bust')), waist=parseFloat(v('waist')), hip=parseFloat(v('hip'));
+  if(H&&W) document.getElementById('bmi-v').value = (W/((H/100)**2)).toFixed(1);
+  if(!H) return;
+  const h4=(H/4).toFixed(1); document.getElementById('c-h4').textContent=h4;
+  if(v2){ document.getElementById('c-2f').textContent=v2.toFixed(1); showR('c-2f-r',v2,parseFloat(h4)); }
+  if(H&&v2&&v3){ const f1=H-v2-v3; document.getElementById('c-1f').textContent=f1.toFixed(1); showR('c-1f-r',f1,parseFloat(h4)); }
+  if(v3&&v4){ const b1=v3-v4; document.getElementById('c-b1').textContent=b1.toFixed(1); showR('c-b1-r',b1,parseFloat(h4)); }
+  if(v4){ document.getElementById('c-b2').textContent=v4.toFixed(1); showR('c-b2-r',v4,parseFloat(h4)); }
+  if(v3&&v4&&H&&v2){ const leg=v3-v4+v4, upper=H-v2-v3+v2; document.getElementById('c-leg').textContent=(v3).toFixed(1); document.getElementById('c-upper').textContent=(H-v3).toFixed(1); const diff=v3-(H-v3); document.getElementById('c-diff').textContent=diff.toFixed(1); const dr=document.getElementById('c-diff-r'); dr.style.display='inline-block'; if(diff>1){dr.className='calc-result calc-long';dr.textContent='腿長偏長';} else if(diff<-1){dr.className='calc-result calc-short';dr.textContent='腿長偏短';} else{dr.className='calc-result calc-avg';dr.textContent='腿身均衡';} }
+  if(bust&&waist){ const bw=bust-waist; document.getElementById('c-bw').textContent=bw.toFixed(1); const br=document.getElementById('c-bw-r'); br.style.display='inline-block'; if(bw>=6){br.className='calc-result calc-long';br.textContent='沙漏特徵 ✓';} else{br.className='calc-result calc-short';br.textContent='< 6 非沙漏';} }
+  if(hip&&waist){ const hw=hip-waist; document.getElementById('c-hw').textContent=hw.toFixed(1); const hr=document.getElementById('c-hw-r'); hr.style.display='inline-block'; if(hw>=7){hr.className='calc-result calc-long';hr.textContent='沙漏特徵 ✓';} else{hr.className='calc-result calc-short';hr.textContent='< 7 非沙漏';} }
+}
+function showR(id, val, std) {
+  const el=document.getElementById(id); if(!el||!std) return; el.style.display='inline-block'; const d=val-std;
+  if(d>0.5){el.className='calc-result calc-long';el.textContent='偏長 +'+d.toFixed(1);}
+  else if(d<-0.5){el.className='calc-result calc-short';el.textContent='偏短 '+d.toFixed(1);}
+  else{el.className='calc-result calc-avg';el.textContent='標準';}
+}
+
+// ── FACE ──
+function calcFace() {
+  const gradeFromDiff = (actual, ideal) => {
+    const d = Math.abs(actual - ideal) / ideal;
+    if(d<=0.05) return 'S'; if(d<=0.1) return 'A'; if(d<=0.2) return 'B'; if(d<=0.3) return 'C'; if(d<=0.4) return 'D'; return 'E';
+  };
+  const fv1=parseFloat(v('fv1')),fv2=parseFloat(v('fv2')),fv3=parseFloat(v('fv3'));
+  if(fv1&&fv2&&fv3){ const avg=(fv1+fv2+fv3)/3; const d=Math.max(Math.abs(fv1-avg),Math.abs(fv2-avg),Math.abs(fv3-avg))/avg; setGrade('fg-v', d<=0.05?'S':d<=0.1?'A':d<=0.2?'B':d<=0.3?'C':d<=0.4?'D':'E'); }
+  const fh1=parseFloat(v('fh1')),fh2=parseFloat(v('fh2')),fh3=parseFloat(v('fh3')),fh4=parseFloat(v('fh4'));
+  if(fh1&&fh2&&fh3&&fh4){ const avg=(fh1+fh2+fh3+fh4)/4; const d=Math.max(...[fh1,fh2,fh3,fh4].map(x=>Math.abs(x-avg)))/avg; setGrade('fg-h', d<=0.05?'S':d<=0.1?'A':d<=0.2?'B':d<=0.3?'C':d<=0.4?'D':'E'); }
+  const fvh1=parseFloat(v('fvh1')),fvh2=parseFloat(v('fvh2'));
+  if(fvh1&&fvh2){ setGrade('fg-vh', gradeFromDiff(fvh2/fvh1,1.46)); }
+  const flr1=parseFloat(v('flr1')),flr2=parseFloat(v('flr2'));
+  if(flr1&&flr2){ setGrade('fg-lr', gradeFromDiff(flr2/flr1,1)); }
+}
+function setGrade(id, g) {
+  const el=document.getElementById(id); if(!el) return;
+  el.textContent=g; el.className='grade-badge grade-'+g;
+}
+
+// ── PHOTO ──
+function previewBA(input, dropId) {
+  if(!input.files[0]) return;
+  const r=new FileReader(); r.onload=e=>{ const d=document.getElementById(dropId); d.innerHTML=`<img src="${e.target.result}" style="width:100%;max-height:180px;object-fit:cover;display:block;">`; d.style.minHeight='auto'; if(dropId==='ba-b-drop') beforeImgSrc=e.target.result; else afterImgSrc=e.target.result; }; r.readAsDataURL(input.files[0]);
+}
+
+// ── SIG ──
+const sigC=document.getElementById('sig'), sigCtx=sigC.getContext('2d'); let sigDrg=false;
+sigCtx.lineWidth=2; sigCtx.lineCap='round'; sigCtx.strokeStyle='#2A2A2A';
+function gp(e,c){ const r=c.getBoundingClientRect(),scX=c.width/r.width,scY=c.height/r.height; const cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY; return{x:(cx-r.left)*scX,y:(cy-r.top)*scY}; }
+sigC.addEventListener('mousedown',e=>{sigDrg=true;const p=gp(e,sigC);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y);});
+sigC.addEventListener('mousemove',e=>{if(!sigDrg)return;const p=gp(e,sigC);sigCtx.lineTo(p.x,p.y);sigCtx.stroke();});
+sigC.addEventListener('mouseup',()=>sigDrg=false);
+sigC.addEventListener('touchstart',e=>{e.preventDefault();sigDrg=true;const p=gp(e,sigC);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y);},{passive:false});
+sigC.addEventListener('touchmove',e=>{e.preventDefault();if(!sigDrg)return;const p=gp(e,sigC);sigCtx.lineTo(p.x,p.y);sigCtx.stroke();},{passive:false});
+sigC.addEventListener('touchend',()=>sigDrg=false);
+function clearSig(){ sigCtx.clearRect(0,0,sigC.width,sigC.height); }
+
+// ── GENERATE REPORT ──
+async function generateReport() {
+  go(12);
+  document.getElementById('loading').classList.add('vis');
+  document.getElementById('report').classList.remove('vis');
+
+  let t1=0,t2=0,t3=0,t4=0;
+  [1,2,3].forEach(s=>styleVals[s].forEach(val=>{ if(val<=2)t1++; else if(val<=4)t2++; else if(val<=6)t3++; else t4++; }));
+  const tn=['浪漫型','典雅型','輕鬆自然型','戲劇型'];
+  const srt=[...([t1,t2,t3,t4].map((c,i)=>({c,i})))].sort((a,b)=>b.c-a.c);
+  const mainType=tn[srt[0].i], subType=tn[srt[1].i];
+  const season02Txt=Object.entries(season02Selected).map(([s,v])=>`${seasonEmoji[s]}${s}：${v}`).join('　');
+  const c10=([...document.querySelectorAll('#color10-chips .color10-chip.on')].map(c=>c.textContent)).join('、');
+  const mmtStr=`風${document.getElementById('mmt-wind').value||0}% 火${document.getElementById('mmt-fire').value||0}% 水${document.getElementById('mmt-water').value||0}% 土${document.getElementById('mmt-earth').value||0}%`;
+  const finalSlogan=v('final-slogan')||v('slogan')||'—';
+  const seasLab=document.getElementById('lab-season').value||document.getElementById('lab-season')?.value||'—';
+
+  // AI closing
+  let closing='';
+  try {
+    const prompt=`你是何圈圈，好圈圈好感形象學苑主理人。你剛完成一位客戶的「全方位個人形象策略服務」。
+
+客戶資料：
+- 姓名：${v('name')||'學員'}（英文名：${v('ename')||'—'}）
+- 職業：${v('job')||'商務人士'} ${v('company')?'/ '+v('company'):''}
+- 個人品牌Slogan：${finalSlogan}
+- 個人色彩季型：${seasLab}
+- 風格主類型：${mainType}，次多型：${subType}
+- MMT天賦能量：${mmtStr}
+- 5個優勢特質：${v('lumina-visible')||'—'}
+
+請寫一段「教練給你的話」，參考以下語氣風格：
+溫暖、真誠、充滿力量，帶出對這位客戶的個人觀察，讓她感受到你真的了解她。
+提到她的Slogan、色彩季型、風格類型。
+結尾一句讓她想轉發分享的金句。
+長度：160-200字。
+直接輸出，不要任何前綴。`;
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+    const json=await res.json(); closing=json.content?.[0]?.text||'';
+  } catch(e) {
+    closing=`${v('name')||'親愛的學員'}，今天我們一起看見了你最完整的樣子。你的色彩、風格、比例、天賦——每一個元素都在訴說著屬於你的故事。${finalSlogan}不只是一句話，它是你走進每個房間時，讓人無法忽視的那股力量。從今天起，你有了方向，有了工具，更有了自信。請記得：真正的好感力，不是讓人喜歡你，而是讓人記住那個真實的你。`;
+  }
+
+  // Fill report
+  document.getElementById('r-name').textContent=(v('name')||'學員')+'　'+(v('ename')||'');
+  document.getElementById('r-slogan').textContent=finalSlogan;
+  document.getElementById('r-job').textContent=[v('job'),v('company')].filter(Boolean).join(' / ')||'—';
+  document.getElementById('r-date').textContent=[v('svc-date'),v('region')].filter(Boolean).join(' / ')||'—';
+  document.getElementById('r-audience').textContent=v('audience')||'—';
+  document.getElementById('r-line').textContent=v('line')||'—';
+  document.getElementById('r-q12').textContent=`外型滿意：${document.getElementById('q1v').textContent}分 / 選色困難：${document.getElementById('q2v').textContent}分`;
+  document.getElementById('r-q38').textContent=`${getById('q3').join('')||'—'} / 最常穿：${getById('q8').join('')||'—'}`;
+  document.getElementById('r-q4').textContent=getById('q4').join('、')||'—';
+  document.getElementById('r-q59').textContent=`購買：${getById('q5').join('')||'—'} | 通路：${getById('q9').join('')||'—'} | 花費：${getById('q6').join('')||'—'}`;
+  document.getElementById('r-final-slogan').textContent=finalSlogan;
+  document.getElementById('r-brand-colors').textContent=v('brand-colors')||'—';
+  document.getElementById('r-mmt').textContent=mmtStr;
+  document.getElementById('r-visible').textContent=v('lumina-visible')||'—';
+  document.getElementById('r-brand-value').textContent=v('brand-value')||'—';
+  const styleSum=s=>{ let c=[0,0,0,0]; styleVals[s].forEach(val=>{if(val<=2)c[0]++;else if(val<=4)c[1]++;else if(val<=6)c[2]++;else c[3]++;}); return `浪漫${c[0]} 典雅${c[1]} 輕鬆${c[2]} 戲劇${c[3]}`; };
+  document.getElementById('r-style1').textContent=styleSum(1);
+  document.getElementById('r-style2').textContent=styleSum(2);
+  document.getElementById('r-style3').textContent=styleSum(3);
+  document.getElementById('r-main-type').textContent=`${mainType} / 次：${subType}`;
+  document.getElementById('r-season').textContent=seasLab||'—';
+  document.getElementById('r-lab').textContent=`L*${v('lab-l')||'—'} A*${v('lab-a')||'—'} B*${v('lab-b')||'—'} / 粉底：${document.getElementById('foundation').value||'—'}`;
+  document.getElementById('r-daily-hue').textContent=`${selectedHue||'—'} ${selectedSubtype||''} / 02季節：${season02Txt||'—'}`;
+  document.getElementById('r-primer').textContent=`隔離霜：${document.getElementById('primer').value||'—'} / 高光：${document.getElementById('highlight').value||'—'}`;
+  document.getElementById('r-hair-acc').textContent=[v('hair-color'),v('acc-color')].filter(Boolean).join(' / ')||'—';
+  document.getElementById('r-makeup').textContent=[v('makeup-color'),v('lip-color')].filter(Boolean).join(' / ')||'—';
+  document.getElementById('r-color-notes').textContent=v('color-notes')||'—';
+  document.getElementById('r-basic').textContent=`身高${v('height')||'—'}cm / 體重${v('weight')||'—'}kg / ${v('body-shape')||'—'}`;
+  document.getElementById('r-bwh').textContent=`B${v('bust')||'—'} / W${v('waist')||'—'} / H${v('hip')||'—'} (吋)`;
+  document.getElementById('r-ratio').textContent=`2F:${document.getElementById('c-2f').textContent} 1F:${document.getElementById('c-1f').textContent} B1:${document.getElementById('c-b1').textContent} B2:${document.getElementById('c-b2').textContent}`;
+  document.getElementById('r-bw-hw').textContent=`B-W：${document.getElementById('c-bw').textContent}吋 / H-W：${document.getElementById('c-hw').textContent}吋`;
+  document.getElementById('r-do').textContent=v('body-do')||'—';
+  document.getElementById('r-dont').textContent=v('body-dont')||'—';
+  document.getElementById('r-face-imp').textContent=v('face-impression')||'—';
+  document.getElementById('r-face-grade').textContent=`縱向：${document.getElementById('fg-v').textContent||'—'} 橫向：${document.getElementById('fg-h').textContent||'—'} 縱橫：${document.getElementById('fg-vh').textContent||'—'} 對稱：${document.getElementById('fg-lr').textContent||'—'}`;
+  document.getElementById('r-eye-tip').textContent=[v('brow-tip'),v('eye-tip')].filter(Boolean).join('\n')||'—';
+  document.getElementById('r-hair-tip').textContent=[v('hair-tip'),v('accessory-tip')].filter(Boolean).join('\n')||'—';
+  // Scenario
+  ['sc1','sc2','sc3'].forEach((sc,i)=>{
+    const nm=v(sc+'-name')||`場合${i+1}`;
+    document.getElementById('r-'+sc+'-name').textContent=nm;
+    document.getElementById('r-'+sc).textContent=`角色：${v(sc+'-role')||'—'}\n對象：${v(sc+'-target')||'—'}\n期望：${v(sc+'-goal')||'—'}\n穿著色：${v(sc+'-color')||'—'}｜風格：${v(sc+'-style')||'—'}\n搭配建議：${v(sc+'-tip')||'—'}`;
+  });
+  document.getElementById('r-checkin').textContent=v('checkin')||'服務後90天';
+  document.getElementById('r-auth').textContent=authVal;
+  document.getElementById('r-follow').textContent=v('follow-note')||'—';
+  document.getElementById('r-closing').textContent=closing;
+  document.getElementById('r-footer').textContent=`${v('svc-date')||'—'} · 全方位個人形象策略服務`;
+
+  setTimeout(()=>{ document.getElementById('loading').classList.remove('vis'); document.getElementById('report').classList.add('vis'); }, 1200);
+}
+
+// init
+[1,2,3].forEach(s=>calcSC(s)); calcTot();
+
+// ── GOOGLE SHEET SAVE ──
+const SHEET_URL_KEY = 'hooo_sheet_url';
+
+function showToast(msg, type='') {
+  let t = document.getElementById('toast-msg');
+  t.textContent = msg;
+  t.className = 'toast' + (type ? ' '+type : '');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function collectAllData() {
+  // 衣著習慣問卷
+  const q12items = [...document.querySelectorAll('#q12 .opt-btn.on')].map(b=>b.textContent).join('、');
+  return {
+    // 基本資料
+    姓名: v('name'),
+    英文名: v('ename'),
+    LINE_ID: v('line'),
+    生日: v('dob'),
+    手機: v('phone'),
+    地區: v('region'),
+    職業: v('job'),
+    公司: v('company'),
+    服務日期: v('svc-date'),
+    IG帳號: v('ig'),
+    目標受眾: v('audience'),
+    品牌Slogan初稿: v('slogan'),
+    // 衣著問卷
+    外型滿意度: document.getElementById('q1v').textContent,
+    選色困難度: document.getElementById('q2v').textContent,
+    衣物數量: getById('q3').join(''),
+    衣櫃主要顏色: getById('q4').join('、'),
+    購衣頻率: getById('q5').join(''),
+    每次花費: getById('q6').join(''),
+    衣物單價: v('q7'),
+    最常穿比例: getById('q8').join(''),
+    採購通路: getById('q9').join(''),
+    染髮頻率: v('q10h-f'), 染髮花費: v('q10h-c'),
+    美甲頻率: v('q10n-f'), 美甲花費: v('q10n-c'),
+    美睫頻率: v('q10l-f'), 美睫花費: v('q10l-c'),
+    化妝習慣: getById('q11').join(''),
+    常用化妝品: q12items,
+    // 個人品牌
+    形象差距感: document.getElementById('gap-v')?.textContent||'',
+    最終Slogan: v('final-slogan')||v('slogan'),
+    品牌代表色: v('brand-colors'),
+    品牌核心價值: v('brand-value'),
+    // MMT天賦
+    MMT風: v('mmt-wind')||document.getElementById('mmt-wind')?.value||'',
+    MMT火: v('mmt-fire')||document.getElementById('mmt-fire')?.value||'',
+    MMT水: v('mmt-water')||document.getElementById('mmt-water')?.value||'',
+    MMT土: v('mmt-earth')||document.getElementById('mmt-earth')?.value||'',
+    // Lumina
+    優勢特質_顯性: v('lumina-visible'),
+    優勢特質_隱性: v('lumina-hidden'),
+    // 色彩分析
+    LAB_L: v('lab-l'), LAB_A: v('lab-a'), LAB_B: v('lab-b'),
+    LAB_BA差: v('lab-ba'),
+    膚色亮度: v('lab-bright'),
+    色彩季型: document.getElementById('lab-season')?.value||'',
+    隔離霜: document.getElementById('primer')?.value||'',
+    粉底號: document.getElementById('foundation')?.value||'',
+    高光色調: document.getElementById('highlight')?.value||'',
+    日常主色調: selectedHue,
+    色調副型: selectedSubtype,
+    髮色建議: v('hair-color'),
+    飾品色建議: v('acc-color'),
+    彩妝色系: v('makeup-color'),
+    口紅色系: v('lip-color'),
+    色彩觀察備註: v('color-notes'),
+    // 身型分析
+    身高: v('height'), 體重: v('weight'),
+    BMI: v('bmi-v'),
+    身型: v('body-shape'),
+    胸圍_吋: v('bust'), 腰圍_吋: v('waist'), 臀圍_吋: v('hip'),
+    體型DO: v('body-do'), 體型DONT: v('body-dont'),
+    // 面部
+    臉型印象: v('face-impression'),
+    縱向比例: document.getElementById('fg-v')?.textContent||'',
+    橫向比例: document.getElementById('fg-h')?.textContent||'',
+    縱橫比例: document.getElementById('fg-vh')?.textContent||'',
+    對稱比例: document.getElementById('fg-lr')?.textContent||'',
+    眉毛眼妝建議: v('brow-tip')+' '+v('eye-tip'),
+    髮型配件建議: v('hair-tip')+' '+v('accessory-tip'),
+    // 三場合
+    場合一名稱: v('sc1-name'), 場合一角色: v('sc1-role'), 場合一穿著色: v('sc1-color'), 場合一風格: v('sc1-style'), 場合一建議: v('sc1-tip'),
+    場合二名稱: v('sc2-name'), 場合二角色: v('sc2-role'), 場合二穿著色: v('sc2-color'), 場合二風格: v('sc2-style'), 場合二建議: v('sc2-tip'),
+    場合三名稱: v('sc3-name'), 場合三角色: v('sc3-role'), 場合三穿著色: v('sc3-color'), 場合三風格: v('sc3-style'), 場合三建議: v('sc3-tip'),
+    // 後續
+    追蹤備註: v('follow-note'),
+    授權同意: authVal,
+    教練結語: document.getElementById('r-closing')?.textContent||'',
+    // 儲存時間
+    儲存時間: new Date().toLocaleString('zh-TW'),
+  };
+}
+
+function saveToSheet() {
+  let url = localStorage.getItem(SHEET_URL_KEY) || '';
+  if (!url) {
+    openSheetModal();
+    return;
+  }
+  doSave(url);
+}
+
+function doSave(url) {
+  const btn = document.getElementById('save-btn');
+  btn.disabled = true; btn.textContent = '⏳ 儲存中…';
+  const data = collectAllData();
+  fetch(url, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(() => {
+    showToast('✅ 成功儲存到 Google 試算表！', 'success');
+    btn.textContent = '✅ 已儲存';
+    setTimeout(() => { btn.disabled = false; btn.textContent = '💾 儲存到試算表'; }, 3000);
+  }).catch(err => {
+    showToast('❌ 儲存失敗，請確認 Web App 網址正確', 'error');
+    btn.disabled = false; btn.textContent = '💾 儲存到試算表';
+  });
+}
+
+function openSheetModal() {
+  document.getElementById('sheet-modal').style.display = 'flex';
+  const saved = localStorage.getItem(SHEET_URL_KEY)||'';
+  document.getElementById('modal-url-input').value = saved;
+}
+
+function closeSheetModal() {
+  document.getElementById('sheet-modal').style.display = 'none';
+}
+
+function confirmSheetUrl() {
+  const url = document.getElementById('modal-url-input').value.trim();
+  if (!url.startsWith('https://script.google.com')) {
+    showToast('❌ 請貼上正確的 Google Apps Script 網址', 'error');
+    return;
+  }
+  localStorage.setItem(SHEET_URL_KEY, url);
+  closeSheetModal();
+  doSave(url);
+}
+</script>
+
+<!-- Toast 通知 -->
+<div class="toast" id="toast-msg"></div>
+
+<!-- 輸入 Sheet URL 的 Modal -->
+<div class="modal-overlay" id="sheet-modal" style="display:none;" onclick="if(event.target===this)closeSheetModal()">
+  <div class="modal-box">
+    <div class="modal-title">🔗 設定 Google 試算表連結</div>
+    <div class="modal-desc">
+      請貼上您的 <strong>Google Apps Script Web App 網址</strong>。<br>
+      設定一次後，之後會自動記住，不需要再輸入。<br><br>
+      ⚠️ 還沒有網址？請先參考設定教學文件。
+    </div>
+    <input class="modal-input" id="modal-url-input" type="text" placeholder="https://script.google.com/macros/s/...../exec">
+    <div class="modal-btns">
+      <button class="btn btn-sec" onclick="closeSheetModal()">取消</button>
+      <button class="btn btn-save" onclick="confirmSheetUrl()">確認並儲存</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
